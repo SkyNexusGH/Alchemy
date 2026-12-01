@@ -4,6 +4,7 @@ import { setupPasswords } from './passwords'
 import { watchCapture } from './capture'
 import { setupPopout } from './popout'
 import { protect, type PrivacyConfig } from './privacy'
+import { hideClientHints, quietPasskeys } from './webauthn'
 
 interface FrameConfig extends PrivacyConfig {
   popout: boolean
@@ -33,6 +34,13 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
   window.addEventListener('__alchemy_capture_off', () => ipcRenderer.send('alchemy:capture', false))
   try {
     contextBridge.executeInMainWorld({ func: watchCapture })
+  } catch {
+    /* no main world */
+  }
+
+  try {
+    contextBridge.executeInMainWorld({ func: quietPasskeys })
+    if (location.hostname === 'accounts.google.com') contextBridge.executeInMainWorld({ func: hideClientHints })
   } catch {
     /* no main world */
   }

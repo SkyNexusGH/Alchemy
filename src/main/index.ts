@@ -18,6 +18,7 @@ import { registerSchemePrivileges } from './protocol'
 import { setupBrowsingSession } from './sessions'
 import { loadSession, saveSessionNow, setSessionProvider } from './sessionstore'
 import { getSettings, onSettingsChanged, updateSettings } from './settings'
+import { setupGoogleSignIn } from './googleSignIn'
 import { flushAllStores } from './store'
 import { tabsByContents } from './tab'
 import { initUpdater } from './updater'
@@ -30,6 +31,8 @@ app.setAppUserModelId('com.ovyra.browser')
 // Twitch sends "Alchemy/…" to its mobile site. Present the plain Chrome user agent the engine
 // really is, with every extra product name (Alchemy, Electron, ovyra, …) removed.
 app.userAgentFallback = plainChromeUserAgent(app.userAgentFallback)
+// Google's sign-in pages refuse Electron whatever the user agent says; there Alchemy shows as Firefox.
+setupGoogleSignIn()
 
 function plainChromeUserAgent(ua: string): string {
   return ua

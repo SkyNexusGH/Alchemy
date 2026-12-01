@@ -3,6 +3,7 @@ import { ipcMain, webContents, type Session } from 'electron'
 import { randomBytes } from 'node:crypto'
 import { join } from 'node:path'
 import { getHostname, parse } from 'tldts-experimental'
+import { fixGoogleSignInHeaders } from '../googleSignIn'
 import { getSettings } from '../settings'
 import { getBlocker, isDangerous, isTracker, levelFor } from './engine'
 import { countBlocked, shieldsEnabled, siteOf, siteProtected } from './shields'
@@ -181,6 +182,7 @@ function onBeforeSendHeaders(
   const settings = getSettings()
   const headers = details.requestHeaders
   const top = details.resourceType === 'mainFrame' ? details.url : topUrl(details.webContentsId)
+  fixGoogleSignInHeaders(headers, details.url, top)
   if (top && !siteProtected(top)) return callback({ requestHeaders: headers })
 
   if (settings.sendGpc) headers['Sec-GPC'] = '1'
