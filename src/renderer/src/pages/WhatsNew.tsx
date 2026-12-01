@@ -38,6 +38,22 @@ interface Release {
 // Newest first. Each release adds its own entry here.
 const RELEASES: Release[] = [
   {
+    version: '0.1.21',
+    date: 'December 2026',
+    items: [
+      {
+        icon: Shield,
+        title: 'Google sign-in works again',
+        text: 'Signing in to Google, YouTube and Gmail no longer stops at “This browser or app may not be secure”.'
+      },
+      {
+        icon: Sparkle,
+        title: 'No more surprise passkey prompts',
+        text: 'Sign-in pages no longer pop up the Windows passkey dialog on their own. It only appears when you choose to sign in with a passkey.'
+      }
+    ]
+  },
+  {
     version: '0.1.20',
     date: 'November 2026',
     items: [
