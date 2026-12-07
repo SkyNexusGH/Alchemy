@@ -121,7 +121,7 @@ const allowed = (event: IpcMainInvokeEvent): boolean => {
 export function registerAutofillIpc(): void {
   void load()
   // What can be offered for a form: names and the last four digits only.
-  ipcMain.handle('alchemy:af-query', async (event, kind: 'address' | 'card') => {
+  ipcMain.handle('athanor:af-query', async (event, kind: 'address' | 'card') => {
     if (!allowed(event)) return []
     await load()
     if (kind === 'address') return data.addresses.map((a) => ({ id: a.id, label: [a.name, a.street, a.city].filter(Boolean).join(', ') }))
@@ -130,7 +130,7 @@ export function registerAutofillIpc(): void {
     return data.cards.map((c) => ({ id: c.id, label: `${brandOf(c.number)} •••• ${c.number.slice(-4)}` }))
   })
   // You picked one: hand over its details (a card after Windows Hello).
-  ipcMain.handle('alchemy:af-fill', async (event, kind: 'address' | 'card', id: string) => {
+  ipcMain.handle('athanor:af-fill', async (event, kind: 'address' | 'card', id: string) => {
     if (!allowed(event)) return null
     await load()
     if (kind === 'address') return data.addresses.find((a) => a.id === id) ?? null

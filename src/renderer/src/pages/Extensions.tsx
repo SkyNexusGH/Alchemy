@@ -15,7 +15,7 @@ interface ExtensionInfo {
   version: string
   description: string
   icon: string | null
-  /** Set when it came from Alchemy Extensions. */
+  /** Set when it came from Athanor Extensions. */
   storeId: string | null
 }
 
@@ -31,7 +31,7 @@ const SUGGESTED = [
 const size = (n: number): string => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`)
 
 /**
- * Extensions: what's installed, Alchemy Extensions (the community store, reviewed by hand) and
+ * Extensions: what's installed, Athanor Extensions (the community store, reviewed by hand) and
  * the Chrome Web Store. Store extensions keep themselves up to date.
  */
 export default function Extensions(): React.JSX.Element {
@@ -58,7 +58,7 @@ export default function Extensions(): React.JSX.Element {
         {(
           [
             ['installed', `Installed${list ? ` (${list.length})` : ''}`],
-            ['store', 'Alchemy Extensions'],
+            ['store', 'Athanor Extensions'],
             ['chrome', 'Chrome Web Store']
           ] as const
         ).map(([id, label]) => (
@@ -68,7 +68,7 @@ export default function Extensions(): React.JSX.Element {
         ))}
       </div>
       {view === 'installed' && <Installed list={list} onBrowse={() => setView('store')} />}
-      {view === 'store' && <AlchemyStore installed={list ?? []} />}
+      {view === 'store' && <AthanorStore installed={list ?? []} />}
       {view === 'chrome' && <ChromeStore installed={list ?? []} />}
     </div>
   )
@@ -82,9 +82,9 @@ function Installed({ list, onBrowse }: { list: ExtensionInfo[] | null; onBrowse:
       <div className="ext-empty">
         <Puzzle size={36} />
         <b>No extensions yet</b>
-        <span>Find some in Alchemy Extensions, or add any from the Chrome Web Store.</span>
+        <span>Find some in Athanor Extensions, or add any from the Chrome Web Store.</span>
         <button className="btn primary" onClick={onBrowse}>
-          Browse Alchemy Extensions
+          Browse Athanor Extensions
         </button>
       </div>
     )
@@ -98,7 +98,7 @@ function Installed({ list, onBrowse }: { list: ExtensionInfo[] | null; onBrowse:
             <div className="ext-text">
               <div className="ext-name">
                 {e.name} <span className="ext-ver">{e.version}</span>
-                <span className={`ext-source${e.storeId ? ' alchemy' : ''}`}>{e.storeId ? 'Alchemy Extensions' : 'Chrome Web Store'}</span>
+                <span className={`ext-source${e.storeId ? ' athanor' : ''}`}>{e.storeId ? 'Athanor Extensions' : 'Chrome Web Store'}</span>
               </div>
               <div className="ext-desc">{e.description}</div>
             </div>
@@ -115,7 +115,7 @@ function Installed({ list, onBrowse }: { list: ExtensionInfo[] | null; onBrowse:
       </div>
       {fromStore && (
         <div className="ext-foot">
-          <span>Extensions from Alchemy Extensions update by themselves.</span>
+          <span>Extensions from Athanor Extensions update by themselves.</span>
           <button
             className="btn small"
             disabled={!!checking}
@@ -190,7 +190,7 @@ function StoreIcon({ e, size }: { e: Pick<StoreExtension, 'icon' | 'name'>; size
 }
 
 function Tile({ e, added, onOpen }: { e: StoreExtension; added: boolean; onOpen: () => void }): React.JSX.Element {
-  // Neutral until the icon's colour is known; Alchemy's accent for extensions without an icon.
+  // Neutral until the icon's colour is known; Athanor's accent for extensions without an icon.
   const found = useHue(e.icon)
   const hue = found === undefined ? 'var(--text-3)' : (found ?? undefined)
   return (
@@ -207,7 +207,7 @@ function Tile({ e, added, onOpen }: { e: StoreExtension; added: boolean; onOpen:
   )
 }
 
-function AlchemyStore({ installed }: { installed: ExtensionInfo[] }): React.JSX.Element {
+function AthanorStore({ installed }: { installed: ExtensionInfo[] }): React.JSX.Element {
   const [data, setData] = useState<{ list: StoreExtension[]; url: string; error?: string } | null>(null)
   const [q, setQ] = useState('')
   const [category, setCategory] = useState<string | null>(null) // null: Discover; '': all
@@ -259,8 +259,8 @@ function AlchemyStore({ installed }: { installed: ExtensionInfo[] }): React.JSX.
       <div className="ext-banner">
         <div>
           <div className="ext-eyebrow">Reviewed by hand</div>
-          <h2>Make Alchemy yours.</h2>
-          <p>Extensions made by the Alchemy community. Every one is checked before it’s listed, and Alchemy only installs what was approved.</p>
+          <h2>Make Athanor yours.</h2>
+          <p>Extensions made by the Athanor community. Every one is checked before it’s listed, and Athanor only installs what was approved.</p>
         </div>
         <div className="ext-banner-cta">
           {list.some((e) => e.icon) && (
@@ -287,7 +287,7 @@ function AlchemyStore({ installed }: { installed: ExtensionInfo[] }): React.JSX.
       {data?.error && (
         <div className="ext-empty">
           <Store size={32} />
-          <b>Couldn’t reach Alchemy Extensions</b>
+          <b>Couldn’t reach Athanor Extensions</b>
           <span>{data.error}</span>
           <button className="btn" onClick={() => load(true)}>
             Try again
@@ -385,7 +385,7 @@ function Detail(props: { e: StoreExtension; url: string; added: boolean; busy: b
             Close
           </button>
           <button className="btn primary" disabled={props.added || props.busy} onClick={props.onAdd}>
-            {props.added ? 'Added' : props.busy ? 'Adding…' : '+ Add to Alchemy'}
+            {props.added ? 'Added' : props.busy ? 'Adding…' : '+ Add to Athanor'}
           </button>
         </div>
       </div>
@@ -401,7 +401,7 @@ function ChromeStore({ installed }: { installed: ExtensionInfo[] }): React.JSX.E
       <div className="ext-hero">
         <div>
           <b>Chrome Web Store</b>
-          <span>Most Chrome extensions work in Alchemy. Open the store and use “Add to Chrome”.</span>
+          <span>Most Chrome extensions work in Athanor. Open the store and use “Add to Chrome”.</span>
         </div>
         <a className="btn primary" href="https://chromewebstore.google.com/">
           <Store size={15} /> Open the Chrome Web Store

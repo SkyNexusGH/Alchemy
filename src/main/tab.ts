@@ -17,7 +17,7 @@ import { getSettings } from './settings'
 export const tabsByContents = new Map<number, Tab>()
 
 export const PRELOAD = join(__dirname, '../preload/index.js')
-const ERROR_PAGE = 'alchemy://error/'
+const ERROR_PAGE = 'athanor://error/'
 const MAX_ENTRIES = 50
 
 export interface TabSnapshot {
@@ -96,8 +96,8 @@ export class Tab {
     private readonly host: TabHost,
     init: Partial<TabSnapshot> & { webContents?: WebContents }
   ) {
-    // Tabs saved before the rename point at the old ovyra:// pages.
-    const renamed = (u: string): string => u.replace(/^ovyra:\/\//, 'alchemy://')
+    // Tabs saved before the renames point at the old alchemy:// or ovyra:// pages.
+    const renamed = (u: string): string => u.replace(/^(?:alchemy|ovyra):\/\//, 'athanor://')
     this.url = renamed(init.url ?? NEW_TAB_URL)
     this.title = init.title ?? ''
     this.favicon = init.favicon ?? null
@@ -147,7 +147,7 @@ export class Tab {
         })
     view.setBorderRadius(0)
     // #679 With Force dark on, pages start dark instead of flashing white while they load.
-    view.setBackgroundColor(this.url.startsWith('alchemy:') ? '#0d0b14' : forceDarkOn(this.url) ? '#141414' : '#ffffff')
+    view.setBackgroundColor(this.url.startsWith('athanor:') ? '#0d0b14' : forceDarkOn(this.url) ? '#141414' : '#ffffff')
     this.view = view
     this.attach(view.webContents)
     view.webContents.setAudioMuted(this.muted)
@@ -240,7 +240,7 @@ export class Tab {
     const audio: TabAudio = { boost: this.boost, bass: this.bass, mono: this.mono, spatial: this.spatial }
     for (const frame of wc.mainFrame.framesInSubtree) {
       try {
-        frame.send('alchemy:audio', audio)
+        frame.send('athanor:audio', audio)
       } catch {
         /* frame went away */
       }
@@ -266,7 +266,7 @@ export class Tab {
 
   security(): Security {
     const url = this.displayUrl()
-    if (url.startsWith('alchemy:') || !url) return 'internal'
+    if (url.startsWith('athanor:') || !url) return 'internal'
     if (url.startsWith('https:')) return 'secure'
     if (url.startsWith('http:')) {
       const host = new URL(url).hostname
@@ -347,7 +347,7 @@ export class Tab {
     const url = this.displayUrl()
     try {
       const u = new URL(url)
-      if (u.protocol === 'alchemy:') return u.host.charAt(0).toUpperCase() + u.host.slice(1)
+      if (u.protocol === 'athanor:') return u.host.charAt(0).toUpperCase() + u.host.slice(1)
       return u.host || url
     } catch {
       return url
@@ -371,7 +371,7 @@ export class Tab {
     // A tab keeps its boost and sound effects on new pages and in new frames.
     wc.on('did-frame-finish-load', () => this.audioChanged && this.sendAudio())
 
-    // Alchemy Extensions: "Add to Alchemy" on the store opens /install/<id>, which Alchemy
+    // Athanor Extensions: "Add to Athanor" on the store opens /install/<id>, which Athanor
     // handles itself (it asks, then installs), instead of showing that page.
     const storeInstall = (e: { preventDefault(): void }, url: string): void => {
       const id = storeInstallId(url)

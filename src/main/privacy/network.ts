@@ -104,7 +104,7 @@ function onBeforeRequest(
   const { url, resourceType, webContentsId } = details
 
   if (resourceType === 'mainFrame') {
-    if (dangerousPage(url, session)) return callback({ redirectURL: `alchemy://error/?c=danger&u=${encodeURIComponent(url)}` })
+    if (dangerousPage(url, session)) return callback({ redirectURL: `athanor://error/?c=danger&u=${encodeURIComponent(url)}` })
     if (getSettings().httpsUpgrade && url.startsWith('http://') && siteProtected(url)) {
       const host = getHostname(url) ?? ''
       if (upgradable(host)) {
@@ -266,7 +266,7 @@ export function protectSession(session: Session, opts: { masked?: boolean; panel
 
 export function registerPrivacyIpc(): void {
   // Element hiding (styles) arrives here once the page has loaded. Scriptlets are NOT
-  // injected here: they already ran at document start via 'alchemy:frame' below, which is
+  // injected here: they already ran at document start via 'athanor:frame' below, which is
   // the only way they can beat sites like YouTube that read their data immediately.
   ipcMain.handle('@ghostery/adblocker/inject-cosmetic-filters', (event, url: string, msg) => {
     const top = event.sender.getURL() || url
@@ -296,10 +296,10 @@ export function registerPrivacyIpc(): void {
   })
   // Asked synchronously by every frame before page scripts run.
   // A page tried to change the clipboard behind your back; tell whoever's looking at it.
-  ipcMain.on('alchemy:clipboard-blocked', (event) => {
+  ipcMain.on('athanor:clipboard-blocked', (event) => {
     for (const fn of clipboardListeners) fn(event.sender.id)
   })
-  ipcMain.on('alchemy:frame', (event, frameUrl: string) => {
+  ipcMain.on('athanor:frame', (event, frameUrl: string) => {
     // While a new page starts, the tab still reports the old address; its own frame knows better.
     const top = event.senderFrame === event.sender.mainFrame && frameUrl ? frameUrl : event.sender.getURL()
     const settings = getSettings()

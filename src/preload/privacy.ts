@@ -35,7 +35,7 @@ export function protect({ farble, gpc, seed, clipboard, profile }: PrivacyConfig
   // Two tricks: writing to the clipboard when you didn't click anything, and swapping what
   // you copied for something else (a crypto address or link for one of theirs).
   if (clipboard) {
-    const blocked = (): void => void window.dispatchEvent(new Event('__alchemy_clipboard_blocked'))
+    const blocked = (): void => void window.dispatchEvent(new Event('__athanor_clipboard_blocked'))
     const looksSensitive = (t: string): boolean => /^(bc1\w{20,}|[13][a-km-zA-HJ-NP-Z1-9]{25,}|0x[0-9a-fA-F]{30,}|https?:\/\/\S+|[A-Za-z0-9]{30,})$/.test(t.trim())
     const active = (): boolean => (navigator as Navigator & { userActivation?: { isActive: boolean } }).userActivation?.isActive !== false
     if (window.Clipboard) {
@@ -44,7 +44,7 @@ export function protect({ farble, gpc, seed, clipboard, profile }: PrivacyConfig
         define(Clipboard.prototype, name, function (this: Clipboard, ...args: never[]) {
           if (!active()) {
             blocked()
-            return Promise.reject(new DOMException('Blocked by Alchemy paste protection', 'NotAllowedError'))
+            return Promise.reject(new DOMException('Blocked by Athanor paste protection', 'NotAllowedError'))
           }
           return original.apply(this, args)
         })

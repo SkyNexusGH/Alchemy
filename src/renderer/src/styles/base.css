@@ -1,4 +1,4 @@
-/* Alchemy design tokens: flat surfaces, one solid accent, no gradients or glows. */
+/* Athanor design tokens: flat surfaces, one solid accent, no gradients or glows. */
 
 :root {
   /* Set from settings: the accent, text drawn on it, and a variant readable on the background. */
@@ -42,13 +42,13 @@
   font-feature-settings: 'cv11', 'ss01';
 }
 
-/* The Alchemy icon: its artwork is a single-color shape, used as a mask over the accent. */
+/* The Athanor icon: its artwork is a single-color shape, used as a mask over the accent. */
 .brand-logo {
   display: inline-block;
   flex-shrink: 0;
   background: var(--accent-fg);
-  -webkit-mask: url(/alchemy-icon.svg) center / contain no-repeat;
-  mask: url(/alchemy-icon.svg) center / contain no-repeat;
+  -webkit-mask: url(/athanor-icon.svg) center / contain no-repeat;
+  mask: url(/athanor-icon.svg) center / contain no-repeat;
 }
 
 /* Interface fonts (Settings → Appearance). */
@@ -99,7 +99,7 @@
   }
 }
 
-/* Dark mode proper: true black, neutral grays (Alchemy mode keeps the navy above). */
+/* Dark mode proper: true black, neutral grays (Athanor mode keeps the navy above). */
 :root[data-shade='black'] {
   --bg: #000000;
   --bg-raised: #0b0b0d;
@@ -360,7 +360,7 @@ img {
   }
 }
 
-/* Loading placeholders for Alchemy's own pages. */
+/* Loading placeholders for Athanor's own pages. */
 .shimmer {
   border-radius: 6px;
   background: linear-gradient(90deg, var(--surface) 0, var(--surface-2) 80px, var(--surface) 160px);
@@ -407,7 +407,7 @@ img {
   }
 }
 
-/* Masked Mode (private windows): graphite and brushed silver, always dark, on every Alchemy
+/* Masked Mode (private windows): graphite and brushed silver, always dark, on every Athanor
    page in the window. Made to sit with its masquerade-mask background. */
 :root[data-private='true'] {
   --accent: #d3d7de;

@@ -46,7 +46,7 @@ export function stopListening(): void {
 export interface ListenOptions {
   /** Whisper size: tiny (40 MB), base (80 MB) or small (250 MB). */
   model?: 'tiny' | 'base' | 'small'
-  /** The language spoken; '' uses Alchemy's own. */
+  /** The language spoken; '' uses Athanor's own. */
   language?: string
   /** Push to talk: keep listening until stopListening(), however quiet it gets. */
   manual?: boolean

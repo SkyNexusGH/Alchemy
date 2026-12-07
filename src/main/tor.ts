@@ -9,9 +9,9 @@ import { setupBrowsingSession } from './sessions'
 import { getSettings } from './settings'
 
 /**
- * Alchemy Tor: windows whose traffic goes through the Tor network, using the Tor Expert
+ * Athanor Tor: windows whose traffic goes through the Tor network, using the Tor Expert
  * Bundle shipped with the installer (scripts/fetch-tor.mjs). Tor starts when the first
- * Alchemy Tor window opens and stops when the last one closes. Where Tor is blocked (or
+ * Athanor Tor window opens and stops when the last one closes. Where Tor is blocked (or
  * "Always use bridges" is on), it connects through Snowflake bridges instead.
  */
 
@@ -142,10 +142,10 @@ function restart(bridges: boolean): void {
   launch(bridges)
 }
 
-/** Starts Tor (once) and returns the session Alchemy Tor windows browse in. */
+/** Starts Tor (once) and returns the session Athanor Tor windows browse in. */
 export async function startTor(): Promise<void> {
   if (proc || !torAvailable()) {
-    if (!torAvailable()) update({ state: 'error', message: 'Tor isn’t included in this build of Alchemy.' })
+    if (!torAvailable()) update({ state: 'error', message: 'Tor isn’t included in this build of Athanor.' })
     return
   }
   if (!port) port = await freePort()
@@ -172,13 +172,13 @@ export function retryTor(bridges?: boolean): void {
 const proxyConfig = (): Electron.ProxyConfig => ({ proxyRules: `socks5://127.0.0.1:${port || 9}`, proxyBypassRules: '<-loopback>' })
 
 /**
- * One in-memory session for every Alchemy Tor window. All of its traffic goes to Tor's
+ * One in-memory session for every Athanor Tor window. All of its traffic goes to Tor's
  * SOCKS port, names included (SOCKS5 resolves them on the Tor side), and nothing goes
  * direct, not even before Tor is ready.
  */
 export function getTorSession(): Session {
   if (torSession) return torSession
-  const ses = session.fromPartition('alchemy-tor', { cache: false })
+  const ses = session.fromPartition('athanor-tor', { cache: false })
   setupBrowsingSession(ses, { incognito: true })
   void ses.setProxy(proxyConfig())
   torSession = ses
@@ -217,7 +217,7 @@ export async function newTorIdentity(): Promise<boolean> {
   return ok
 }
 
-/** Forgets everything from Alchemy Tor windows once the last one closes. */
+/** Forgets everything from Athanor Tor windows once the last one closes. */
 export async function endTorBrowsing(): Promise<void> {
   stopTor()
   const ses = torSession

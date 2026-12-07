@@ -18,7 +18,7 @@ function openBeside(el: HTMLElement, payload: object, width = 320): void {
 
 export function SideRail(props: { onMouseEnter?: () => void; onMouseLeave?: () => void }): React.JSX.Element {
   const isPrivate = useShell((s) => s.win.private)
-  // Sidebar sites don't go through Tor, so Alchemy Tor windows leave them out.
+  // Sidebar sites don't go through Tor, so Athanor Tor windows leave them out.
   const isTor = useShell((s) => s.win.tor)
   const workspaces = useSettings((s) => s.settings?.workspaces ?? [])
   const allPanels = useShell((s) => s.win.panels)
@@ -133,7 +133,7 @@ function WorkspaceButton({ ws, refMap }: { ws: Workspace; refMap: Map<string, HT
 export function useWorkspaceColors(ws: Workspace): React.CSSProperties {
   const fallback = useSettings((s) => s.settings?.appearance.accent ?? '#ec4856')
   const dark = useSettings((s) => s.dark)
-  const mode = useSettings((s) => s.settings?.appearance.mode ?? 'alchemy')
+  const mode = useSettings((s) => s.settings?.appearance.mode ?? 'athanor')
   const accent = ws.accent ?? fallback
   return {
     '--wa': accent,

@@ -1,7 +1,7 @@
 import { ipcRenderer } from 'electron'
 
 /**
- * The password manager's and autofill's part inside pages. It runs in Alchemy's isolated
+ * The password manager's and autofill's part inside pages. It runs in Athanor's isolated
  * world, so the page's scripts can't reach this code or the picker (a closed shadow root).
  * Only top-level pages take part: a form inside an embedded frame is never offered or captured.
  */
@@ -43,7 +43,7 @@ export function setupPasswords(): void {
     const key = `${c.username}\n${c.password}`
     if (key === sent) return
     sent = key
-    ipcRenderer.send('alchemy:pw-captured', { username: c.username, password: c.password })
+    ipcRenderer.send('athanor:pw-captured', { username: c.username, password: c.password })
   }
   let watching = 0
   const note = (): void => {
@@ -132,7 +132,7 @@ export function setupPasswords(): void {
     const items: { label: string; hint?: string; act: () => void }[] = []
     // #483 A strong password for sign-up forms.
     if (field === pw && wantsNewPassword(pw)) {
-      const strong = (await ipcRenderer.invoke('alchemy:pw-generate')) as string | null
+      const strong = (await ipcRenderer.invoke('athanor:pw-generate')) as string | null
       if (strong)
         items.push({
           label: '🔐 Use a strong password',
@@ -143,12 +143,12 @@ export function setupPasswords(): void {
           }
         })
     }
-    const logins = (await ipcRenderer.invoke('alchemy:pw-query')) as { id: string; username: string }[]
+    const logins = (await ipcRenderer.invoke('athanor:pw-query')) as { id: string; username: string }[]
     for (const login of logins.slice(0, 6))
       items.push({
         label: `🔑 ${login.username || '(no username)'}`,
         act: async () => {
-          const got = (await ipcRenderer.invoke('alchemy:pw-fill', login.id)) as { username: string; password: string } | null
+          const got = (await ipcRenderer.invoke('athanor:pw-fill', login.id)) as { username: string; password: string } | null
           if (!got) return
           const p = visiblePassword()
           if (!p) return
@@ -190,13 +190,13 @@ export function setupPasswords(): void {
 
   async function offerAutofill(field: HTMLInputElement | HTMLSelectElement, part: Part): Promise<void> {
     const kind = part.startsWith('cc-') ? 'card' : 'address'
-    const saved = (await ipcRenderer.invoke('alchemy:af-query', kind)) as { id: string; label: string }[]
+    const saved = (await ipcRenderer.invoke('athanor:af-query', kind)) as { id: string; label: string }[]
     picker(
       field,
       saved.slice(0, 5).map((s) => ({
         label: `${kind === 'card' ? '💳' : '🏠'} ${s.label}`,
         act: async () => {
-          const v = (await ipcRenderer.invoke('alchemy:af-fill', kind, s.id)) as Record<string, string> | null
+          const v = (await ipcRenderer.invoke('athanor:af-fill', kind, s.id)) as Record<string, string> | null
           if (!v) return
           const [given, ...rest] = (v.name ?? '').split(' ')
           const yy = (v.expYear ?? '').slice(-2)

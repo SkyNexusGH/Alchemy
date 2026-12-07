@@ -90,9 +90,9 @@ async function translateTab(bw: BrowserWin, tab: NonNullable<BrowserWin['active'
   bw.tabChanged()
 }
 
-const GAME_URL = 'alchemy://error/?game=1'
+const GAME_URL = 'athanor://error/?game=1'
 
-// The AI models are kept in the browser's cache for Alchemy's own window (see aiWorker.ts).
+// The AI models are kept in the browser's cache for Athanor's own window (see aiWorker.ts).
 const modelsScript = (remove?: 'ai' | 'smart' | 'voice'): string => `(async () => {
   const cache = await caches.open('transformers-cache')
   const sizes = { ai: 0, smart: 0, voice: 0 }
@@ -116,7 +116,7 @@ export function registerIpc(): void {
   shell('layout:content', ({ bw }, rect: Rect) => bw?.setContentRect(rect))
   shell('tab:new', ({ bw }) => bw?.userNewTab())
   // A page started or stopped using the camera, microphone or screen.
-  ipcMain.on('alchemy:capture', (event, on: boolean) => {
+  ipcMain.on('athanor:capture', (event, on: boolean) => {
     const bw = BrowserWin.fromWebContents(event.sender)
     const tab = bw?.tabs.find((t) => t.wc === event.sender)
     const frame = event.senderFrame?.frameTreeNodeId
@@ -296,7 +296,7 @@ export function registerIpc(): void {
   handle('bookmarks:export', async ({ bw }) => {
     const { canceled, filePath } = await dialog.showSaveDialog(bw!.win, {
       title: 'Export bookmarks',
-      defaultPath: join(app.getPath('documents'), `Alchemy bookmarks ${new Date().toISOString().slice(0, 10)}.html`),
+      defaultPath: join(app.getPath('documents'), `Athanor bookmarks ${new Date().toISOString().slice(0, 10)}.html`),
       filters: [{ name: 'Bookmark file', extensions: ['html'] }]
     })
     if (canceled || !filePath) return null
@@ -329,7 +329,7 @@ export function registerIpc(): void {
     if (what.cookies) await s.clearStorageData()
   })
 
-  /** Lets the user pick their own new tab background; a copy is kept with Alchemy's data. */
+  /** Lets the user pick their own new tab background; a copy is kept with Athanor's data. */
   handle('appearance:pickBackground', async ({ sender }) => {
     const owner = BrowserWin.fromWebContents(sender)?.win
     const opts: Electron.OpenDialogOptions = {
@@ -397,7 +397,7 @@ export function registerIpc(): void {
   })
   handle('app:restart', () => restartApp())
   // The video toolbar's Pop out button (top frames only; videos in frames use Chromium's own).
-  ipcMain.on('alchemy:float', (event, on: boolean) => {
+  ipcMain.on('athanor:float', (event, on: boolean) => {
     const tab = tabsByContents.get(event.sender.id)
     const bw = tab && BrowserWin.fromWebContents(event.sender)
     if (!tab || !bw || event.senderFrame !== event.sender.mainFrame) return
@@ -405,8 +405,8 @@ export function registerIpc(): void {
     else bw.activate(tab)
   })
   // The video toolbar's screenshot button: a PNG of the frame (or of the screen, for videos
-  // from other sites), saved to PicturesAlchemy and copied.
-  ipcMain.handle('alchemy:video-shot', async (event, data: string | null, title: string, rect: Rect | null) => {
+  // from other sites), saved to PicturesAthanor and copied.
+  ipcMain.handle('athanor:video-shot', async (event, data: string | null, title: string, rect: Rect | null) => {
     if (!tabsByContents.has(event.sender.id)) return null
     let image = data?.startsWith('data:image/png;base64,') ? nativeImage.createFromDataURL(data) : null
     if (!image && rect) {
@@ -419,7 +419,7 @@ export function registerIpc(): void {
       })
     }
     if (!image || image.isEmpty()) return null
-    const dir = join(app.getPath('pictures'), 'Alchemy')
+    const dir = join(app.getPath('pictures'), 'Athanor')
     mkdirSync(dir, { recursive: true })
     const base = String(title).replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) || 'Video'
     const file = join(dir, `${base} ${new Date().toISOString().slice(0, 19).replace(/[T:]/g, '-')}.png`)
@@ -535,7 +535,7 @@ export function registerIpc(): void {
   handle('filters:update', () => updateFilters())
   handle('page:context', ({ bw }) => ({ private: !!bw?.incognito, tor: !!bw?.tor, workspaceId: bw?.workspaceId ?? null }))
 
-  // ---- Alchemy Tor ----
+  // ---- Athanor Tor ----
   handle('tor:status', () => torStatus())
   // ---- site mods: Force dark, Elixirs, MyHue Restyle, custom scripts ----
   handle('mods:site', ({ bw }) => {
@@ -565,7 +565,7 @@ export function registerIpc(): void {
     if (hidden) bw!.send('toast', { text: hidden === 1 ? 'Hidden on this site' : `${hidden} things hidden on this site`, action: { label: 'Undo', cmd: 'restyle-undo' } } satisfies ToastData)
   })
   // ---- on-device AI: the text it reads comes from here, the thinking happens in the shell ----
-  // AI features stay off in Masked Mode and Alchemy Tor.
+  // AI features stay off in Masked Mode and Athanor Tor.
   shell('ai:docs', async ({ bw }, scope: 'page' | 'tabs' | 'selection') => {
     if (!bw || bw.incognito) return []
     if (scope === 'selection') {
@@ -697,7 +697,7 @@ export function registerIpc(): void {
     if (storeId) await removeStoreExtension(storeId)
     else await removeExtension(id)
   })
-  // ---- Alchemy Extensions (the store) ----
+  // ---- Athanor Extensions (the store) ----
   handle('store:catalog', async (_c, force?: boolean) => {
     try {
       return { list: await storeCatalog(!!force), url: STORE_URL }

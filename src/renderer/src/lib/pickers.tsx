@@ -63,7 +63,7 @@ export function AccentPicker({
   )
 }
 
-/** Alchemy's workspace icons, plus "first letter of the name". */
+/** Athanor's workspace icons, plus "first letter of the name". */
 export function WorkspaceIconPicker({
   value,
   name,

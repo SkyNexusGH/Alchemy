@@ -127,7 +127,7 @@ function follow(item: DownloadItem, state: DownloadState): void {
       state.received = bytes
       state.total = item.getTotalBytes()
       state.status = s === 'interrupted' ? 'interrupted' : item.isPaused() ? 'paused' : 'progressing'
-      // Enough to ask the server for the rest, should Alchemy close part-way (not for private windows).
+      // Enough to ask the server for the rest, should Athanor close part-way (not for private windows).
       if (!state.incognito)
         state.resume = { urlChain: item.getURLChain(), mimeType: item.getMimeType(), etag: item.getETag(), lastModified: item.getLastModifiedTime(), startTime: item.getStartTime() }
       changed()
@@ -153,7 +153,7 @@ function follow(item: DownloadItem, state: DownloadState): void {
   }
 }
 
-/** Picks up a download that stopped when Alchemy closed, from where it got to (if the server allows). */
+/** Picks up a download that stopped when Athanor closed, from where it got to (if the server allows). */
 function resumeInterrupted(state: DownloadState, session: Session): boolean {
   const r = state.resume
   if (!r || !state.path || !existsSync(state.path)) return false

@@ -16,7 +16,7 @@ export interface TabState {
   muted: boolean
   pinned: boolean
   sleeping: boolean
-  /** The page is playing in Alchemy's floating video window. */
+  /** The page is playing in Athanor's floating video window. */
   floating: boolean
   /** Volume boost, 1 = normal. */
   boost: number
@@ -29,7 +29,7 @@ export interface TabState {
   bookmarked: boolean
   /** The page's own colour (its theme-color), for the site-tinted toolbar. */
   themeColor: string | null
-  /** The language the page says it's in, and whether Alchemy translated it. */
+  /** The language the page says it's in, and whether Athanor translated it. */
   pageLang: string | null
   translated: boolean
   /** Ads and trackers blocked on the current page. */
@@ -55,7 +55,7 @@ export interface TabAudio {
 export interface Workspace {
   id: string
   name: string
-  /** An Alchemy workspace icon id, or '' to show the name's first letter. */
+  /** An Athanor workspace icon id, or '' to show the name's first letter. */
   icon: string
   /** The workspace's own accent, or null to use the browser's. */
   accent: string | null
@@ -97,7 +97,7 @@ export interface PanelState extends PanelItem {
   unread: number
 }
 
-/** A saved login, as Alchemy's own pages see it (never with the password). */
+/** A saved login, as Athanor's own pages see it (never with the password). */
 export interface SavedPassword {
   id: string
   origin: string
@@ -109,7 +109,7 @@ export interface SavedPassword {
   checked?: number
 }
 
-/** An extension in the Alchemy Extensions store (from its signed list). */
+/** An extension in the Athanor Extensions store (from its signed list). */
 export interface StoreExtension {
   id: string
   name: string
@@ -221,7 +221,7 @@ export interface AegisStats {
   companies: Record<string, number>
 }
 
-/** Alchemy Tor's connection, shown on its connecting page and in Settings. */
+/** Athanor Tor's connection, shown on its connecting page and in Settings. */
 export interface TorStatus {
   state: 'off' | 'starting' | 'ready' | 'error'
   /** Tor's own bootstrap progress, 0 to 100. */
@@ -229,7 +229,7 @@ export interface TorStatus {
   message: string
   /** Connecting through Snowflake bridges (for networks that block Tor). */
   bridges: boolean
-  /** This build of Alchemy includes Tor. */
+  /** This build of Athanor includes Tor. */
   available?: boolean
 }
 
@@ -263,7 +263,7 @@ export interface WindowState {
   fullscreen: boolean
   maximized: boolean
   private: boolean
-  /** An Alchemy Tor window (Masked Mode through Tor). */
+  /** An Athanor Tor window (Masked Mode through Tor). */
   tor: boolean
   workspaceId: string
   islands: IslandState[]
@@ -334,7 +334,7 @@ export interface Settings {
   countdown: { label: string; date: string } | null
   /** RSS/Atom feeds for the news widget. */
   newsFeeds: string[]
-  /** Language pages are translated into ("en"); empty means Alchemy's own language. */
+  /** Language pages are translated into ("en"); empty means Athanor's own language. */
   translateTo: string
   // Privacy
   adblock: boolean
@@ -365,11 +365,11 @@ export interface Settings {
   customEngines: CustomEngine[]
   /** Offer to become the default browser at startup. */
   askDefaultBrowser: boolean
-  /** Alchemy Tor always connects through Snowflake bridges. */
+  /** Athanor Tor always connects through Snowflake bridges. */
   torBridges: boolean
-  /** New Masked Mode windows go through Tor (they open as Alchemy Tor windows), hiding your IP. */
+  /** New Masked Mode windows go through Tor (they open as Athanor Tor windows), hiding your IP. */
   maskedUsesTor: boolean
-  /** Count ads and trackers separately (the shield, its panel and the Alchemy menu). */
+  /** Count ads and trackers separately (the shield, its panel and the Athanor menu). */
   splitBlockCounts: boolean
   /** How hard the Aegis blocker blocks: Chill (ads only), Comfort (ads and trackers),
    *  Extreme (everything, including cookie banners and annoyances). */
@@ -388,7 +388,7 @@ export interface Settings {
   fingerprintOff?: string[]
   /** The engines "Search everywhere" opens side by side (up to three). */
   multiEngines: string[]
-  /** Alchemy Lab: experiments that are switched on. The AI ones (ask, instantAnswers, voice) start off,
+  /** Athanor Lab: experiments that are switched on. The AI ones (ask, instantAnswers, voice) start off,
    *  and while they're off nothing about them shows anywhere but the Lab. */
   lab: {
     ask: boolean
@@ -400,18 +400,18 @@ export interface Settings {
     smartAsk?: boolean
     /** Whisper size for voice search: smaller downloads faster, bigger hears better. */
     voiceModel?: 'tiny' | 'base' | 'small'
-    /** The language you speak ('' = Alchemy's own language). */
+    /** The language you speak ('' = Athanor's own language). */
     voiceLanguage?: string
   }
   /** Offer to save and fill passwords. */
   passwordManager: boolean
   /** Offer saved addresses and cards on forms. */
   autofill?: boolean
-  /** Sites (origins) where Alchemy never offers to save a password. */
+  /** Sites (origins) where Athanor never offers to save a password. */
   pwNever?: string[]
-  /** Strong passwords Alchemy suggests on sign-up forms. */
+  /** Strong passwords Athanor suggests on sign-up forms. */
   pwGenerator?: { length: number; symbols: boolean; readable: boolean }
-  /** Ask for Windows Hello when Alchemy opens, and after the PC was locked or asleep. */
+  /** Ask for Windows Hello when Athanor opens, and after the PC was locked or asleep. */
   lockWithHello?: boolean
   /** Force dark mode: a dark version of every site that's bright. */
   forceDark: boolean
@@ -438,7 +438,7 @@ export interface Settings {
   afterClose?: 'recent' | 'beside'
   /** Ctrl+Tab goes through tabs by when you last used them, or in strip order. */
   ctrlTabOrder?: 'recent' | 'strip'
-  /** Developer options: Inspect, custom scripts, memory in tab cards and Alchemy's own DevTools. */
+  /** Developer options: Inspect, custom scripts, memory in tab cards and Athanor's own DevTools. */
   developer?: boolean
   /** How many times the default-browser reminder was closed. */
   defaultPromptDismissals?: number
@@ -452,7 +452,7 @@ export interface Settings {
 export interface Performance {
   /** Heavy Mode: tabs and panels never sleep or slow down, and pages may use more memory. */
   heavy: boolean
-  /** When Alchemy uses more than this (GB), the least recently used tabs go to sleep. 0 = no limit. */
+  /** When Athanor uses more than this (GB), the least recently used tabs go to sleep. 0 = no limit. */
   ramLimitGB: number
   /** JavaScript memory each page may use in Heavy Mode, in MB. Applies after a restart. */
   pageMemoryMB: number
@@ -460,7 +460,7 @@ export interface Performance {
   hardwareAcceleration: boolean
   /** Sites (hosts) whose tabs never go to sleep. */
   awakeSites: string[]
-  /** Network limiter: the most Alchemy may download or upload, in Mbit/s. 0 = no limit. */
+  /** Network limiter: the most Athanor may download or upload, in Mbit/s. 0 = no limit. */
   networkLimitMbps: number
 }
 
@@ -519,7 +519,7 @@ export interface DownloadState {
   openWhenDone?: boolean
   /** Microsoft Defender's check of the finished file (#1180). */
   scan?: 'scanning' | 'clean' | 'threat' | 'unavailable'
-  /** What's needed to carry on after Alchemy restarts (#337). */
+  /** What's needed to carry on after Athanor restarts (#337). */
   resume?: { urlChain: string[]; mimeType: string; etag: string; lastModified: string; startTime: number }
 }
 
@@ -555,7 +555,7 @@ export type OverlayPayload =
   | { kind: 'restyle' }
   | { kind: 'switcher'; items: { id: number; title: string; favicon: string | null; url: string }[]; index: number }
 
-/** What the Alchemy menu (the logo button) shows. */
+/** What the Athanor menu (the logo button) shows. */
 export interface AppMenuInfo {
   version: string
   update: UpdateState
@@ -609,13 +609,13 @@ export interface ThemePreset {
 }
 
 export const THEME_PRESETS: ThemePreset[] = [
-  { id: 'default', name: 'Alchemy', image: 'default', accent: '#ec4856', mode: 'alchemy' },
+  { id: 'default', name: 'Athanor', image: 'default', accent: '#ec4856', mode: 'athanor' },
   { id: 'dark-synth', name: 'Dark Synth', image: 'dark-synth', accent: '#4488bd', mode: 'dark' },
   { id: 'light-synth', name: 'Light Synth', image: 'light-synth', accent: '#fee9c4', mode: 'light' },
   { id: 'myrical', name: 'Myrical', image: 'myrical', accent: '#af7ab6', mode: 'dark' },
   { id: 'nomad', name: 'Nomad', image: 'nomad', accent: '#fea757', mode: 'light' },
   { id: 'soul-hills', name: 'Soul Hills', image: 'soul-hills', accent: '#77793e', mode: 'light' },
-  { id: 'plain-alchemy', name: 'Plain Alchemy', image: null, accent: '#ec4856', mode: 'alchemy' },
+  { id: 'plain-athanor', name: 'Plain Athanor', image: null, accent: '#ec4856', mode: 'athanor' },
   { id: 'plain-dark', name: 'Plain black', image: null, accent: '#ec4856', mode: 'dark' },
   { id: 'plain-light', name: 'Plain light', image: null, accent: '#ec4856', mode: 'light' },
   { id: 'monochrome', name: 'Monochrome', image: null, accent: '#a1a1aa', mode: 'dark' }
@@ -646,13 +646,13 @@ export const BASE_DARK = '#090e17'
 export const BASE_LIGHT = '#d6dae4'
 export const BASE_BLACK = '#000000'
 
-/** Light; Alchemy (the navy brand look); Dark (true black, easy on OLED); or follow Windows. */
-export type ColorMode = 'light' | 'alchemy' | 'dark' | 'system'
+/** Light; Athanor (the navy brand look); Dark (true black, easy on OLED); or follow Windows. */
+export type ColorMode = 'light' | 'athanor' | 'dark' | 'system'
 
 /** The base color behind the interface in a mode, given whether Windows is dark. */
 export function baseColor(mode: ColorMode, systemDark: boolean): string {
   if (mode === 'light' || (mode === 'system' && !systemDark)) return BASE_LIGHT
-  return mode === 'alchemy' ? BASE_DARK : BASE_BLACK
+  return mode === 'athanor' ? BASE_DARK : BASE_BLACK
 }
 
 export interface Appearance {
@@ -1032,4 +1032,4 @@ export function engineSearchUrl(engine: EngineInfo, query: string): string {
 export const INTERNAL_PAGES = ['newtab', 'history', 'bookmarks', 'downloads', 'settings', 'extensions', 'welcome', 'error', 'whatsnew', 'tor'] as const
 export type InternalPage = (typeof INTERNAL_PAGES)[number]
 
-export const NEW_TAB_URL = 'alchemy://newtab/'
+export const NEW_TAB_URL = 'athanor://newtab/'

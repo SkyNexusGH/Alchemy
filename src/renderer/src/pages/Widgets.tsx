@@ -307,7 +307,7 @@ function Countdown({ s }: { s: Settings }): React.JSX.Element {
 function TimerWidget({ s }: { s: Settings }): React.JSX.Element {
   const [mode, setMode] = useState<'focus' | 'countdown'>(() => {
     try {
-      return localStorage.getItem('alchemy-timer') === 'countdown' ? 'countdown' : 'focus'
+      return localStorage.getItem('athanor-timer') === 'countdown' ? 'countdown' : 'focus'
     } catch {
       return 'focus'
     }
@@ -315,7 +315,7 @@ function TimerWidget({ s }: { s: Settings }): React.JSX.Element {
   const pick = (m: 'focus' | 'countdown'): void => {
     setMode(m)
     try {
-      localStorage.setItem('alchemy-timer', m)
+      localStorage.setItem('athanor-timer', m)
     } catch {
       /* not saved */
     }
@@ -358,7 +358,7 @@ function RecentWidget(): React.JSX.Element | null {
 
 // ---- news ------------------------------------------------------------------------------------
 
-const NEWS_KEY = 'alchemy-news'
+const NEWS_KEY = 'athanor-news'
 function newsMemory(): { read: string[]; hidden: string[] } {
   try {
     return { read: [], hidden: [], ...JSON.parse(localStorage.getItem(NEWS_KEY) ?? '{}') }

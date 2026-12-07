@@ -165,13 +165,13 @@ function applyCss(wc: WebContents): Promise<void> {
 
 /**
  * Puts the page's Site magic styles in place, replacing whatever was there. A stylesheet of our
- * own (adopted by the page, from Alchemy's isolated world) is used instead of insertCSS, because
+ * own (adopted by the page, from Athanor's isolated world) is used instead of insertCSS, because
  * Electron can't take inserted CSS out again: this way pausing, undoing and switching off take
  * effect at once. Stylesheets made this way aren't blocked by a page's Content-Security-Policy.
  */
 const SHEET = (css: string): string => `(() => {
-  let s = window.__alchemyMods
-  if (!s) s = window.__alchemyMods = new CSSStyleSheet()
+  let s = window.__athanorMods
+  if (!s) s = window.__athanorMods = new CSSStyleSheet()
   if (!document.adoptedStyleSheets.includes(s)) document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]
   s.replaceSync(${JSON.stringify(css)})
 })()`
@@ -217,7 +217,7 @@ function runScripts(wc: WebContents, incognito: boolean): void {
     // #706 An error is kept so Settings can show it next to the script.
     void wc
       .executeJavaScript(
-        `(() => { try {\n${script.code}\n; return null } catch (e) { console.error('[Alchemy script: ' + ${JSON.stringify(script.name)} + ']', e); return String((e && e.message) || e) } })()`,
+        `(() => { try {\n${script.code}\n; return null } catch (e) { console.error('[Athanor script: ' + ${JSON.stringify(script.name)} + ']', e); return String((e && e.message) || e) } })()`,
         true
       )
       .then((err: string | null) => {

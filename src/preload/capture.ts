@@ -12,7 +12,7 @@ export function watchCapture(): void {
     const now = [...live].some((t) => t.readyState === 'live')
     if (now === was) return
     was = now
-    dispatchEvent(new Event(now ? '__alchemy_capture_on' : '__alchemy_capture_off'))
+    dispatchEvent(new Event(now ? '__athanor_capture_on' : '__athanor_capture_off'))
   }
   const track = (stream: MediaStream): MediaStream => {
     for (const t of stream.getTracks()) {

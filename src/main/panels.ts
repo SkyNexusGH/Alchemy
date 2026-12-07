@@ -24,7 +24,7 @@ const PANEL_ZOOM = 1
 
 /**
  * Sidebar sites load their mobile version by default: the sidebar is phone-sized, so that's
- * the layout that fits. Same Chrome version as Alchemy, presented as Chrome on Android.
+ * the layout that fits. Same Chrome version as Athanor, presented as Chrome on Android.
  */
 function mobileUserAgent(): string {
   return app.userAgentFallback.replace(/\([^)]*Windows[^)]*\)/, '(Linux; Android 10; K)').replace(/Safari\/([\d.]+)$/, 'Mobile Safari/$1')
@@ -274,7 +274,7 @@ async function iconFor(id: string, url: string): Promise<string | null> {
   if (meta.data.favicons[id]) return meta.data.favicons[id]
   try {
     // A separate, cookie-less session: fetching an icon shouldn't identify the user to the site.
-    iconSession ??= session.fromPartition('alchemy-icons', { cache: false })
+    iconSession ??= session.fromPartition('athanor-icons', { cache: false })
     const icon = (await fetchIcon(new URL('/favicon.ico', url).toString())) ?? (await fetchIcon(await iconFromPage(url)))
     if (!icon) return null
     meta.data.favicons[id] = icon

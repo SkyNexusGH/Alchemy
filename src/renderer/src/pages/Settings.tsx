@@ -79,9 +79,9 @@ const CATEGORIES: { id: CategoryId; label: string; icon: Icon }[] = [
   { id: 'tabs', label: 'Tabs & sidebar', icon: Sidebar },
   { id: 'performance', label: 'Performance', icon: Gauge },
   { id: 'downloads', label: 'Downloads', icon: Download },
-  { id: 'lab', label: 'Alchemy Lab', icon: Sparkle },
+  { id: 'lab', label: 'Athanor Lab', icon: Sparkle },
   { id: 'shortcuts', label: 'Help & shortcuts', icon: Keyboard },
-  { id: 'about', label: 'About Alchemy', icon: Info }
+  { id: 'about', label: 'About Athanor', icon: Info }
 ]
 
 interface Row {
@@ -342,7 +342,7 @@ const shortcutRows: Row[] = [
     category: 'shortcuts',
     group: 'Help',
     label: 'Report a problem or ask a question',
-    hint: 'Opens Alchemy’s page on GitHub, where you can search answers or tell us what went wrong.',
+    hint: 'Opens Athanor’s page on GitHub, where you can search answers or tell us what went wrong.',
     keywords: 'help support bug issue problem question contact',
     control: (
       <button className="btn small" onClick={() => api.invoke('tab:navigate', 'https://github.com/SkyNexusGH/Alchemy/issues', { newTab: true })}>
@@ -400,7 +400,7 @@ function PasswordList(): React.JSX.Element {
     <div className="pw">
       {!encrypted && (
         <div className="pw-alert">
-          Windows can’t encrypt passwords on this PC right now, so new ones are kept only until you close Alchemy. Signing in to Windows with your own account usually fixes this.
+          Windows can’t encrypt passwords on this PC right now, so new ones are kept only until you close Athanor. Signing in to Windows with your own account usually fixes this.
         </div>
       )}
       <div className="row-actions" style={{ flexWrap: 'wrap' }}>
@@ -481,7 +481,7 @@ function PasswordList(): React.JSX.Element {
           </button>
         </form>
       )}
-      {list.length === 0 && <div className="ag-empty">No saved passwords yet. Alchemy offers to save them when you log in.</div>}
+      {list.length === 0 && <div className="ag-empty">No saved passwords yet. Athanor offers to save them when you log in.</div>}
       {visible.map((p) =>
         editing?.id === p.id ? (
           <form
@@ -550,7 +550,7 @@ function PasswordList(): React.JSX.Element {
   )
 }
 
-/** #484 The strong passwords Alchemy suggests: length, symbols, no look-alike letters. */
+/** #484 The strong passwords Athanor suggests: length, symbols, no look-alike letters. */
 function GeneratorOptions({ settings }: { settings: S }): React.JSX.Element {
   const g = settings.pwGenerator ?? { length: 20, symbols: true, readable: true }
   const [sample, setSample] = useState('')
@@ -601,7 +601,7 @@ function AutofillList(): React.JSX.Element {
   )
   return (
     <div className="pw">
-      {!data.encrypted && <div className="pw-alert">Windows can’t encrypt on this PC right now, so addresses and cards are kept only until you close Alchemy.</div>}
+      {!data.encrypted && <div className="pw-alert">Windows can’t encrypt on this PC right now, so addresses and cards are kept only until you close Athanor.</div>}
       <b className="af-head">Addresses</b>
       {data.addresses.map((a) => (
         <div key={a.id} className="pw-row">
@@ -1197,7 +1197,7 @@ export function ThemeGrid({ settings }: { settings: S }): React.JSX.Element {
       >
         <span
           className="theme-thumb custom"
-          style={a.customBackground ? { backgroundImage: `url(alchemy://assets/${a.customBackground})` } : undefined}
+          style={a.customBackground ? { backgroundImage: `url(athanor://assets/${a.customBackground})` } : undefined}
         >
           {!a.customBackground && <Upload size={20} />}
         </span>
@@ -1294,7 +1294,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
     {
       category: 'appearance',
       label: 'Mode',
-      hint: 'Alchemy is the navy look; Dark is true black.',
+      hint: 'Athanor is the navy look; Dark is true black.',
       keywords: 'dark light theme system night black navy ovyra oled',
       wide: true,
       control: (
@@ -1303,7 +1303,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
           onChange={(mode) => saveAppearance({ mode })}
           options={[
             { value: 'light', label: 'Light', icon: Sun },
-            { value: 'alchemy', label: 'Alchemy', icon: LogoMark },
+            { value: 'athanor', label: 'Athanor', icon: LogoMark },
             { value: 'dark', label: 'Dark', icon: Moon },
             { value: 'system', label: 'System', icon: Monitor }
           ]}
@@ -1437,7 +1437,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
     {
       category: 'appearance',
       label: 'Interface font',
-      hint: 'The font used for tabs, menus and Alchemy’s own pages.',
+      hint: 'The font used for tabs, menus and Athanor’s own pages.',
       keywords: 'typeface text letters',
       control: (
         <Select
@@ -1665,7 +1665,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
       control: <Switch on={s.searchSuggestions} onChange={(v) => set({ searchSuggestions: v })} />
     },
 
-    // ---- Alchemy Lab ----
+    // ---- Athanor Lab ----
     {
       category: 'lab',
       group: 'Experiments',
@@ -1741,7 +1741,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
                 value={s.lab?.voiceLanguage ?? ''}
                 width={210}
                 onChange={(voiceLanguage) => set({ lab: { ...s.lab, voiceLanguage } })}
-                options={[{ value: '', label: 'Same as Alchemy' }, ...TRANSLATE_LANGUAGES.map(([value, label]) => ({ value: value.split('-')[0], label }))]}
+                options={[{ value: '', label: 'Same as Athanor' }, ...TRANSLATE_LANGUAGES.map(([value, label]) => ({ value: value.split('-')[0], label }))]}
               />
             )
           }
@@ -1764,7 +1764,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
     {
       category: 'lab',
       group: 'Experiments',
-      label: 'In Masked Mode and Alchemy Tor',
+      label: 'In Masked Mode and Athanor Tor',
       hint: 'Ask, Instant answers and Voice search are always off there, so nothing about your private browsing is read, even on your own PC.',
       keywords: 'masked private incognito tor ai off',
       control: <span className="good">Always off</span>
@@ -1840,7 +1840,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
       category: 'passwords',
       group: 'Strong passwords',
       label: 'Suggested passwords',
-      hint: 'On sign-up forms, the password box offers a strong password Alchemy makes up, and saves it once you sign up.',
+      hint: 'On sign-up forms, the password box offers a strong password Athanor makes up, and saves it once you sign up.',
       keywords: 'generator generate strong random password length symbols',
       wide: true,
       control: <GeneratorOptions settings={s} />
@@ -1851,7 +1851,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
             category: 'passwords' as const,
             group: 'Strong passwords',
             label: 'Never save passwords on',
-            hint: '✕ lets Alchemy offer to save passwords there again.',
+            hint: '✕ lets Athanor offer to save passwords there again.',
             wide: true,
             control: (
               <div className="chips">
@@ -1884,8 +1884,8 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
     {
       category: 'passwords',
       group: 'Lock',
-      label: 'Lock Alchemy with Windows Hello',
-      hint: 'Asks for your face, fingerprint or PIN when Alchemy opens, and again after your PC was locked or asleep.',
+      label: 'Lock Athanor with Windows Hello',
+      hint: 'Asks for your face, fingerprint or PIN when Athanor opens, and again after your PC was locked or asleep.',
       keywords: 'lock windows hello pin fingerprint face password protect',
       control: <Switch on={!!s.lockWithHello} onChange={(lockWithHello) => set({ lockWithHello })} />
     },
@@ -2044,7 +2044,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
       category: 'adblock',
       group: 'Blocker',
       label: 'Count ads and trackers separately',
-      hint: 'The shield, its panel and the Alchemy menu show ads and trackers as two numbers. Anything on EasyList counts as an ad; everything else blocked counts as a tracker.',
+      hint: 'The shield, its panel and the Athanor menu show ads and trackers as two numbers. Anything on EasyList counts as an ad; everything else blocked counts as a tracker.',
       keywords: 'split ads trackers count separate shield',
       control: <Switch on={s.splitBlockCounts} onChange={(v) => set({ splitBlockCounts: v })} />
     },
@@ -2075,7 +2075,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
       category: 'adblock',
       group: 'Blocker',
       label: 'Different levels for different sites',
-      hint: 'The shield on a site lets you pick its own level. Masked Mode and Alchemy Tor always use Extreme. Known malware and phishing pages are stopped at every level, with a warning.',
+      hint: 'The shield on a site lets you pick its own level. Masked Mode and Athanor Tor always use Extreme. Known malware and phishing pages are stopped at every level, with a warning.',
       keywords: 'per site level masked extreme malware phishing scam',
       wide: true,
       control: <SiteLevels levels={s.aegisSiteLevels ?? {}} onChange={(aegisSiteLevels) => set({ aegisSiteLevels })} />
@@ -2175,7 +2175,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
       category: 'privacy',
       group: 'Tracking',
       label: 'Fingerprinting protection',
-      hint: 'Sites can recognise your PC without cookies, from tiny differences in how it draws pictures, plays sound and what screen it has. Alchemy adds invisible noise to those readings, so each site sees a slightly different PC. What might break: a few sites that check you’re human or draw charts. Turn it off for one site from its shield.',
+      hint: 'Sites can recognise your PC without cookies, from tiny differences in how it draws pictures, plays sound and what screen it has. Athanor adds invisible noise to those readings, so each site sees a slightly different PC. What might break: a few sites that check you’re human or draw charts. Turn it off for one site from its shield.',
       keywords: 'fingerprint canvas audio webgl device identify',
       control: <Switch on={s.fingerprintProtection} onChange={(v) => set({ fingerprintProtection: v })} />
     },
@@ -2280,7 +2280,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
       category: 'privacy',
       group: 'Your data',
       label: 'Telemetry',
-      hint: 'Alchemy never sends usage data anywhere.',
+      hint: 'Athanor never sends usage data anywhere.',
       control: <span className="good">None, ever</span>
     },
 
@@ -2288,7 +2288,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
     {
       category: 'performance',
       label: 'Battery saver',
-      hint: 'Puts background tabs to sleep after 5 minutes and stops Alchemy’s own animations. Auto turns on when your PC is running on battery.',
+      hint: 'Puts background tabs to sleep after 5 minutes and stops Athanor’s own animations. Auto turns on when your PC is running on battery.',
       keywords: 'battery power saver laptop energy',
       control: (
         <Segmented
@@ -2305,7 +2305,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
     {
       category: 'performance',
       label: 'Heavy Mode',
-      hint: 'Give Alchemy more of your computer: tabs and panels never sleep or slow down in the background, and pages may use more memory. Uses more RAM and battery.',
+      hint: 'Give Athanor more of your computer: tabs and panels never sleep or slow down in the background, and pages may use more memory. Uses more RAM and battery.',
       keywords: 'performance speed ram memory power gaming fast',
       control: <Switch on={perf.heavy} onChange={(heavy) => setPerf({ heavy })} />
     },
@@ -2314,7 +2314,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
           {
             category: 'performance' as const,
             label: 'Memory per page',
-            hint: 'How much JavaScript memory a single page may use. Applies after you restart Alchemy.',
+            hint: 'How much JavaScript memory a single page may use. Applies after you restart Athanor.',
             keywords: 'heap ram v8',
             control: (
               <Segmented
@@ -2331,7 +2331,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
     {
       category: 'performance',
       label: 'RAM limit',
-      hint: 'When Alchemy uses more than this, the tabs you haven’t used for the longest go to sleep. Playing tabs never do.',
+      hint: 'When Athanor uses more than this, the tabs you haven’t used for the longest go to sleep. Playing tabs never do.',
       keywords: 'memory ram limit budget cap',
       wide: true,
       control: (
@@ -2363,7 +2363,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
     {
       category: 'performance',
       label: 'Network limiter',
-      hint: 'Caps how fast Alchemy downloads and uploads, so games, calls and other apps keep their share of your connection.',
+      hint: 'Caps how fast Athanor downloads and uploads, so games, calls and other apps keep their share of your connection.',
       keywords: 'bandwidth internet speed limit throttle download upload gaming',
       control: (
         <Select
@@ -2600,7 +2600,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
     // ---- startup & import ----
     {
       category: 'startup',
-      label: 'When Alchemy starts',
+      label: 'When Athanor starts',
       control: (
         <Select
           value={s.startup}
@@ -2617,11 +2617,11 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
       category: 'startup',
       label: 'Default browser',
       hint: isDefault
-        ? 'Links you open in other apps open in Alchemy.'
-        : 'Open links from other apps in Alchemy. Windows asks you to confirm in its Settings.',
+        ? 'Links you open in other apps open in Athanor.'
+        : 'Open links from other apps in Athanor. Windows asks you to confirm in its Settings.',
       keywords: 'default browser links windows',
       control: isDefault ? (
-        <span className="good">Alchemy is your default</span>
+        <span className="good">Athanor is your default</span>
       ) : (
         <button className="btn small" onClick={() => api.invoke('defaultbrowser:open')}>
           Make default…
@@ -2631,7 +2631,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
     {
       category: 'startup',
       label: 'Ask to be the default browser',
-      hint: 'Shows a reminder on the new tab page while Alchemy isn’t the default.',
+      hint: 'Shows a reminder on the new tab page while Athanor isn’t the default.',
       control: <Switch on={s.askDefaultBrowser} onChange={(v) => set({ askDefaultBrowser: v })} />
     },
     {
@@ -2664,7 +2664,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
           value={s.translateTo ?? ''}
           width={210}
           onChange={(translateTo) => set({ translateTo })}
-          options={[{ value: '', label: 'Same as Alchemy' }, ...TRANSLATE_LANGUAGES.map(([value, label]) => ({ value, label }))]}
+          options={[{ value: '', label: 'Same as Athanor' }, ...TRANSLATE_LANGUAGES.map(([value, label]) => ({ value, label }))]}
         />
       )
     },
@@ -2674,7 +2674,7 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
       label: 'Use graphics acceleration',
       hint:
         gpuNow !== null && gpuNow !== perf.hardwareAcceleration
-          ? 'Restart Alchemy to apply this change.'
+          ? 'Restart Athanor to apply this change.'
           : 'Draws pages with your graphics card. Turn off if videos flicker or pages show glitches.',
       keywords: 'hardware acceleration gpu graphics card flicker',
       control: (
@@ -2892,7 +2892,7 @@ function ImportDialog({ source, onClose }: { source: ImportSource; onClose: (msg
     <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && !busy && onClose()}>
       <div className="modal" role="dialog" aria-modal>
         <h2>Import from {source.name}</h2>
-        <p>Your {source.name} data stays where it is; Alchemy gets a copy.</p>
+        <p>Your {source.name} data stays where it is; Athanor gets a copy.</p>
         {options
           .filter((o) => o.show)
           .map((o) => (
@@ -3039,7 +3039,7 @@ function AboutSection(): React.JSX.Element {
       <div className="set-card about">
         <BrandLogo size={72} />
         <div>
-          <div className="about-name">Alchemy {info?.version}</div>
+          <div className="about-name">Athanor {info?.version}</div>
           <div className="set-hint">
             Chromium {info?.chrome} · Electron {info?.electron}
           </div>

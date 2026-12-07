@@ -60,7 +60,7 @@ export async function webSnippets(question: string): Promise<{ id: number; title
   const q = question.replace(/[?]+$/, '').replace(/^(who|what|when|where|why|how|which)\s+(is|are|was|were|did|does|do|many|much|tall|old|long|far|big)?\s*(the|a|an)?\s*/i, '')
   const api = `https://en.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=3&prop=extracts&exintro=1&explaintext=1&redirects=1&gsrsearch=${encodeURIComponent(q || question)}`
   try {
-    const data = (await (await fetch(api, { headers: { 'User-Agent': 'Alchemy browser instant answers' } })).json()) as {
+    const data = (await (await fetch(api, { headers: { 'User-Agent': 'Athanor browser instant answers' } })).json()) as {
       query?: { pages?: Record<string, { title: string; extract?: string; index?: number }> }
     }
     const pages = Object.values(data.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0))

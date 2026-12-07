@@ -136,13 +136,13 @@ export function Omnibox({ tab }: { tab: TabState | null }): React.JSX.Element {
     }
   }
   // Switched off in the Lab while listening: stop using the microphone.
-  // AI features, voice included, stay off in Masked Mode and Alchemy Tor.
+  // AI features, voice included, stay off in Masked Mode and Athanor Tor.
   const isPrivate = useShell((s) => s.win.private)
   const voiceOn = settings?.lab?.voice === true && !isPrivate
   useEffect(() => {
     if (!voiceOn) stopListening()
   }, [voiceOn])
-  // Push to talk: hold Ctrl+Space anywhere in Alchemy, speak, let go.
+  // Push to talk: hold Ctrl+Space anywhere in Athanor, speak, let go.
   useEffect(
     () =>
       api.on('voice:ptt', (down: boolean) => {
@@ -324,7 +324,7 @@ export function Omnibox({ tab }: { tab: TabState | null }): React.JSX.Element {
       if (!instantNoticeShown()) {
         instantAnswer.current = {
           query: value.trim().toLowerCase(),
-          item: { kind: 'answer', title: 'Instant answers needs the Ask download first', value: 'alchemy://settings/#lab', detail: 'Open Ask once to get it (90 MB)', favicon: '✦' }
+          item: { kind: 'answer', title: 'Instant answers needs the Ask download first', value: 'athanor://settings/#lab', detail: 'Open Ask once to get it (90 MB)', favicon: '✦' }
         }
         rebuild()
       }
@@ -633,8 +633,8 @@ function instantQuestion(value: string): string | null {
 /** The "needs the download" note shows once. */
 function instantNoticeShown(): boolean {
   try {
-    if (localStorage.getItem('alchemy-instant-notice') === '1') return true
-    localStorage.setItem('alchemy-instant-notice', '1')
+    if (localStorage.getItem('athanor-instant-notice') === '1') return true
+    localStorage.setItem('athanor-instant-notice', '1')
   } catch {
     /* no storage */
   }

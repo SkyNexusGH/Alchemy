@@ -10,7 +10,7 @@ import { BrowserWin } from './window'
 /**
  * The built-in password manager. Passwords are encrypted with Windows' own data protection
  * (tied to your Windows account) and never leave the PC. Pages never see the list: the
- * picker lives in Alchemy's isolated preload, a password is handed over only for the site
+ * picker lives in Athanor's isolated preload, a password is handed over only for the site
  * it was saved on, and only after you pick it. Windows Hello guards filling and revealing.
  */
 
@@ -21,7 +21,7 @@ interface Entry extends SavedPassword {
 const file = (): string => join(app.getPath('userData'), 'passwords.enc')
 let entries: Entry[] | null = null
 
-/** Windows can't encrypt right now, so passwords are kept only until Alchemy closes. */
+/** Windows can't encrypt right now, so passwords are kept only until Athanor closes. */
 let unencrypted = false
 let loading: Promise<void> | null = null
 
@@ -169,7 +169,7 @@ export function savePending(id: string): void {
   pending.delete(id)
   upsert(p.origin, p.username, p.password)
   if (unencrypted) {
-    BrowserWin.focused()?.send('toast', { text: 'Windows can’t encrypt passwords on this PC right now, so this one is kept only until you close Alchemy.', ms: 9000 } satisfies ToastData)
+    BrowserWin.focused()?.send('toast', { text: 'Windows can’t encrypt passwords on this PC right now, so this one is kept only until you close Athanor.', ms: 9000 } satisfies ToastData)
   }
 }
 
@@ -199,7 +199,7 @@ const isTopFrame = (event: IpcMainEvent | IpcMainInvokeEvent): boolean => !!even
 export function registerPasswordIpc(): void {
   void loadPasswords()
   // A login form was submitted: offer to save it (never in Masked Mode or Tor).
-  ipcMain.on('alchemy:pw-captured', (event, data: { username: string; password: string }) => {
+  ipcMain.on('athanor:pw-captured', (event, data: { username: string; password: string }) => {
     if (!isTopFrame(event) || !getSettings().passwordManager) return
     const bw = BrowserWin.fromWebContents(event.sender)
     if (!bw || bw.incognito || !data?.password) return
@@ -220,13 +220,13 @@ export function registerPasswordIpc(): void {
   })
 
   // A sign-up form wants a new password: suggest a strong one.
-  ipcMain.handle('alchemy:pw-generate', (event) => {
+  ipcMain.handle('athanor:pw-generate', (event) => {
     if (!isTopFrame(event) || !getSettings().passwordManager || BrowserWin.fromWebContents(event.sender)?.incognito) return null
     return generatePassword()
   })
 
   // Which logins exist for the site you're on (names only, no passwords).
-  ipcMain.handle('alchemy:pw-query', (event) => {
+  ipcMain.handle('athanor:pw-query', (event) => {
     if (!isTopFrame(event) || !getSettings().passwordManager || BrowserWin.fromWebContents(event.sender)?.tor) return []
     const origin = originOf(event.senderFrame!.url)
     return load()
@@ -235,7 +235,7 @@ export function registerPasswordIpc(): void {
   })
 
   // You picked a login in the picker: hand over that password, for its own site only.
-  ipcMain.handle('alchemy:pw-fill', async (event, id: string) => {
+  ipcMain.handle('athanor:pw-fill', async (event, id: string) => {
     if (!isTopFrame(event) || !getSettings().passwordManager || BrowserWin.fromWebContents(event.sender)?.tor) return null
     const e = load().find((x) => x.id === id)
     if (!e || e.origin !== originOf(event.senderFrame!.url)) return null
@@ -277,7 +277,7 @@ export function neverSaveFor(origin: string): void {
   if (/^https?:/.test(origin) && !list.includes(origin)) updateSettings({ pwNever: [...list, origin] })
 }
 
-// ---- for Settings (Alchemy's own pages only: see handle() in ipc.ts) ----------------------------
+// ---- for Settings (Athanor's own pages only: see handle() in ipc.ts) ----------------------------
 
 /** #486 Changes a saved login, after Windows Hello. */
 export async function updatePassword(id: string, username: string, password: string): Promise<boolean> {

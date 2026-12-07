@@ -1,7 +1,7 @@
 import { ipcRenderer } from 'electron'
 
 /**
- * Alchemy's video toolbar: hovering a video shows a small pill with Pop out (Alchemy's floating
+ * Athanor's video toolbar: hovering a video shows a small pill with Pop out (Athanor's floating
  * player, which stays above games), playback speed, Enhance (crisper contrast and color)
  * and a screenshot button. Also applies the tab's volume boost. Lives in
  * the preload's isolated world inside a closed shadow root, so pages can't see or
@@ -10,7 +10,7 @@ import { ipcRenderer } from 'electron'
  */
 
 const SPEEDS = [1, 1.25, 1.5, 2, 0.75]
-const FLOAT_ATTR = 'data-alchemy-float'
+const FLOAT_ATTR = 'data-athanor-float'
 // Subtle "enhance": a touch more contrast and color, like TV picture modes.
 const ENHANCE_FILTER = 'contrast(1.08) saturate(1.18) brightness(1.02)'
 const SVG_NS = 'http://www.w3.org/2000/svg'
@@ -135,7 +135,7 @@ export function setupPopout(toolbar: boolean): void {
     chain.bass.gain.value = fx.bass ? 9 : 0
     chain.gain.gain.value = fx.boost
   }
-  ipcRenderer.on('alchemy:audio', (_e, next: typeof fx) => {
+  ipcRenderer.on('athanor:audio', (_e, next: typeof fx) => {
     fx = {
       boost: Math.min(Math.max(Number(next?.boost) || 1, 1), 4),
       bass: !!next?.bass,
@@ -162,9 +162,9 @@ export function setupPopout(toolbar: boolean): void {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
       const r = v.getBoundingClientRect()
       const rect = { x: r.left, y: r.top, width: r.width, height: r.height }
-      return ipcRenderer.invoke('alchemy:video-shot', null, document.title, rect).then(Boolean, () => false)
+      return ipcRenderer.invoke('athanor:video-shot', null, document.title, rect).then(Boolean, () => false)
     }
-    return ipcRenderer.invoke('alchemy:video-shot', data, document.title, null).then(Boolean, () => false)
+    return ipcRenderer.invoke('athanor:video-shot', data, document.title, null).then(Boolean, () => false)
   }
 
   const makeButton = (label: string, title: string, icon?: SVGSVGElement): HTMLButtonElement => {
@@ -187,7 +187,7 @@ export function setupPopout(toolbar: boolean): void {
   }
 
   const build = (): void => {
-    host = document.createElement('alchemy-video-tools')
+    host = document.createElement('athanor-video-tools')
     const root = host.attachShadow({ mode: 'closed' })
     const style = document.createElement('style')
     style.textContent = CSS
@@ -203,10 +203,10 @@ export function setupPopout(toolbar: boolean): void {
       const v = current
       if (!v) return
       if (isTop) {
-        // Alchemy's floating window: the main process moves the whole page into it.
+        // Athanor's floating window: the main process moves the whole page into it.
         const on = !v.hasAttribute(FLOAT_ATTR)
         if (on) v.setAttribute(FLOAT_ATTR, '')
-        ipcRenderer.send('alchemy:float', on)
+        ipcRenderer.send('athanor:float', on)
         hide()
       } else if (document.pictureInPictureElement === v) void document.exitPictureInPicture()
       else void v.requestPictureInPicture().catch(() => {})
@@ -244,7 +244,7 @@ export function setupPopout(toolbar: boolean): void {
       const v = current
       if (!v || !shotBtn) return
       void screenshot(v).then((ok) => {
-        shotBtn!.title = ok ? 'Saved to Pictures → Alchemy, and copied' : 'Couldn’t take a screenshot of this video'
+        shotBtn!.title = ok ? 'Saved to Pictures → Athanor, and copied' : 'Couldn’t take a screenshot of this video'
         shotBtn!.classList.toggle('on', ok)
         setTimeout(() => shotBtn?.classList.remove('on'), 1200)
       })
@@ -266,7 +266,7 @@ export function setupPopout(toolbar: boolean): void {
 
   const eligible = (v: HTMLVideoElement): boolean => {
     const r = v.getBoundingClientRect()
-    // Not in Alchemy's floating player, which has its own buttons.
+    // Not in Athanor's floating player, which has its own buttons.
     return (
       r.width >= 240 &&
       r.height >= 135 &&

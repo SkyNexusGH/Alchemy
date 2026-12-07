@@ -4,17 +4,17 @@ import { getSettings } from './settings'
 import { BrowserWin } from './window'
 
 /**
- * Lock Alchemy with Windows Hello (Settings → Passwords). It asks when Alchemy opens, and
+ * Lock Athanor with Windows Hello (Settings → Passwords). It asks when Athanor opens, and
  * again the next time you come back after the PC was locked or asleep. Until you pass,
- * Alchemy's windows stay hidden. Where Windows Hello isn't set up, it can't lock.
+ * Athanor's windows stay hidden. Where Windows Hello isn't set up, it can't lock.
  */
 let locked = false
 let asking = false
 
-/** Asks before the first window opens. Resolves false when Alchemy should quit. */
+/** Asks before the first window opens. Resolves false when Athanor should quit. */
 export async function unlockAtStart(): Promise<boolean> {
   if (!getSettings().lockWithHello) return true
-  const result = await askHello('Unlock Alchemy')
+  const result = await askHello('Unlock Athanor')
   return result !== 'Failed'
 }
 
@@ -23,7 +23,7 @@ async function unlockNow(): Promise<void> {
   asking = true
   const windows = [...BrowserWin.all].filter((w) => w.win.isVisible())
   for (const w of windows) w.win.hide()
-  const result = await askHello('Unlock Alchemy')
+  const result = await askHello('Unlock Athanor')
   asking = false
   if (result === 'Failed') return app.quit()
   locked = false

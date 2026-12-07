@@ -1,7 +1,7 @@
 import { useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 
 /**
- * Alchemy's own icon set. Drawn on a 24px grid with a 1.8 stroke, rounded joins and
+ * Athanor's own icon set. Drawn on a 24px grid with a 1.8 stroke, rounded joins and
  * soft, rounded shapes. Same prop names as the usual icon
  * libraries (size, strokeWidth, fill) so they drop in anywhere.
  */
@@ -37,7 +37,7 @@ const subscribeRunes = (fn: () => void): (() => void) => {
 const RUNES = new Map<Icon, string>()
 
 function icon(body: ReactNode): Icon {
-  const Comp = function AlchemyIcon({ size = 18, strokeWidth = 1.8, fill = 'none', className, style, title }: IconProps) {
+  const Comp = function AthanorIcon({ size = 18, strokeWidth = 1.8, fill = 'none', className, style, title }: IconProps) {
     const runes = useSyncExternalStore(subscribeRunes, () => runesOn)
     const rune = runes ? RUNES.get(Comp) : undefined
     if (rune)
@@ -340,7 +340,7 @@ export const VenetianMask = icon(
     <path d="M6.8 11.3c.9-.6 2.2-.6 3 .2M14.2 11.5c.8-.8 2.1-.8 3-.2" />
   </>
 )
-/** Alchemy Tor: an onion's layers, the way the Tor network wraps each connection. */
+/** Athanor Tor: an onion's layers, the way the Tor network wraps each connection. */
 export const Onion = icon(
   <>
     <path d="M12 6.2c-4.2 1.3-7 4.2-7 7.7 0 3.6 3.1 6.1 7 6.1s7-2.5 7-6.1c0-3.5-2.8-6.4-7-7.7z" />

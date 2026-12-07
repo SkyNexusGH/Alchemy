@@ -64,7 +64,7 @@ export class BrowserWin implements TabHost {
   readonly win: BrowserWindow
   readonly overlay: WebContentsView
   readonly incognito: boolean
-  /** An Alchemy Tor window (also counts as incognito). */
+  /** An Athanor Tor window (also counts as incognito). */
   readonly tor: boolean
   readonly session: Electron.Session
   tabs: Tab[] = []
@@ -95,7 +95,7 @@ export class BrowserWin implements TabHost {
   private pushQueued = false
 
   static open(init?: Partial<WindowSnapshot> & { incognito?: boolean; tor?: boolean }): BrowserWin {
-    // With "Hide my IP in Masked Mode" on, every Masked Mode window is an Alchemy Tor window.
+    // With "Hide my IP in Masked Mode" on, every Masked Mode window is an Athanor Tor window.
     if (init?.incognito && !init.tor && getSettings().maskedUsesTor) init = { ...init, tor: true }
     return new BrowserWin(init)
   }
@@ -115,18 +115,18 @@ export class BrowserWin implements TabHost {
   private constructor(init?: Partial<WindowSnapshot> & { incognito?: boolean; tor?: boolean }) {
     BrowserWin.all.add(this)
     BrowserWin.lastFocused = this
-    // Alchemy Tor windows are Masked Mode windows whose traffic goes through Tor.
+    // Athanor Tor windows are Masked Mode windows whose traffic goes through Tor.
     this.tor = !!init?.tor
     this.incognito = !!init?.incognito || this.tor
     this.session = this.tor ? getTorSession() : this.incognito ? getPrivateSession() : session.defaultSession
     if (this.tor) {
       void startTor()
       // Until Tor is connected, the first tab shows the connecting page, which then opens
-      // the page that was asked for (a link opened in Alchemy Tor) or a new tab.
+      // the page that was asked for (a link opened in Athanor Tor) or a new tab.
       if (torStatus().state !== 'ready') {
         const then = init?.tabs?.[0]?.url
-        const url = then ? `alchemy://tor/?then=${encodeURIComponent(then)}` : 'alchemy://tor/'
-        init = { ...init, tabs: [{ url, title: 'Alchemy Tor', favicon: null, pinned: false }], active: 0 }
+        const url = then ? `athanor://tor/?then=${encodeURIComponent(then)}` : 'athanor://tor/'
+        init = { ...init, tabs: [{ url, title: 'Athanor Tor', favicon: null, pinned: false }], active: 0 }
       }
     }
     this.closed = this.incognito ? [] : closedTabs
@@ -145,7 +145,7 @@ export class BrowserWin implements TabHost {
       minWidth: 520,
       minHeight: 360,
       show: false,
-      title: 'Alchemy',
+      title: 'Athanor',
       icon: join(__dirname, '../../resources/icon.png'),
       titleBarStyle: 'hidden',
       titleBarOverlay: titleBarColors(this.incognito),
@@ -155,7 +155,7 @@ export class BrowserWin implements TabHost {
     if (init?.maximized) this.win.maximize()
     // Mica / Acrylic from Settings → Appearance.
     repaintWindowChrome()
-    this.win.loadURL('alchemy://shell/')
+    this.win.loadURL('athanor://shell/')
     // With a transparent Mica window `ready-to-show` doesn't always fire; show on whichever comes first.
     const show = (): void => {
       if (!this.win.isDestroyed() && !this.win.isVisible()) this.win.show()
@@ -167,7 +167,7 @@ export class BrowserWin implements TabHost {
       webPreferences: { preload: PRELOAD, sandbox: true, contextIsolation: true }
     })
     this.overlay.setBackgroundColor('#00000000')
-    this.overlay.webContents.loadURL('alchemy://overlay/')
+    this.overlay.webContents.loadURL('athanor://overlay/')
     this.overlay.webContents.on('before-input-event', (e, input) => {
       if (this.handleKey(input)) e.preventDefault()
     })
@@ -210,7 +210,7 @@ export class BrowserWin implements TabHost {
         .showMessageBox(this.win, {
           type: 'warning',
           message: downloading === 1 ? 'A download is still going' : `${downloading} downloads are still going`,
-          detail: 'Closing Alchemy now stops them.',
+          detail: 'Closing Athanor now stops them.',
           buttons: ['Keep downloading', 'Close anyway'],
           defaultId: 0,
           cancelId: 0,
@@ -332,7 +332,7 @@ export class BrowserWin implements TabHost {
     const context = { private: this.incognito, tor: this.tor, workspaceId: this.workspaceId }
     this.send('context', context)
     if (!this.overlay.webContents.isDestroyed()) this.overlay.webContents.send('context', context)
-    for (const t of this.tabs) if (t.wc && t.url.startsWith('alchemy:')) t.wc.send('context', context)
+    for (const t of this.tabs) if (t.wc && t.url.startsWith('athanor:')) t.wc.send('context', context)
     this.changed()
   }
 
@@ -614,7 +614,7 @@ export class BrowserWin implements TabHost {
     }
   }
 
-  /** Moves a tab's page (with its marked video) into Alchemy's floating player. */
+  /** Moves a tab's page (with its marked video) into Athanor's floating player. */
   floatTab(tab: Tab): void {
     if (!tab.view) return
     if (this.shown.includes(tab)) this.win.contentView.removeChildView(tab.view)
@@ -845,9 +845,9 @@ export class BrowserWin implements TabHost {
     this.changed()
   }
 
-  /** Opens one of Alchemy's pages; `section` is a part of it, like a page of Settings. */
+  /** Opens one of Athanor's pages; `section` is a part of it, like a page of Settings. */
   openInternal(page: InternalPage, section?: string): void {
-    const prefix = `alchemy://${page}/`
+    const prefix = `athanor://${page}/`
     const target = section ? `${prefix}#${encodeURIComponent(section)}` : prefix
     const existing = this.visible().find((t) => t.url.startsWith(prefix))
     if (existing) {
@@ -1484,7 +1484,7 @@ export class BrowserWin implements TabHost {
  */
 function findMarks(query: string): string {
   return `(() => {
-    const old = document.getElementById('__alchemy_find_marks')
+    const old = document.getElementById('__athanor_find_marks')
     if (old) old.remove()
     const q = ${JSON.stringify(query.toLowerCase())}
     if (!q || !document.body) return
@@ -1504,7 +1504,7 @@ function findMarks(query: string): string {
     }
     if (!ys.length) return
     const host = document.createElement('div')
-    host.id = '__alchemy_find_marks'
+    host.id = '__athanor_find_marks'
     host.style.cssText = 'position:fixed;top:0;right:0;bottom:0;width:6px;z-index:2147483647;pointer-events:none'
     const root = host.attachShadow({ mode: 'closed' })
     for (const y of ys) {
@@ -1547,7 +1547,7 @@ export function titleBarColors(incognito = false): Electron.TitleBarOverlayOptio
 }
 
 /** Light/dark mode: Windows' own theme follows it, and with it every page and window. */
-let colorMode: ColorMode = 'alchemy'
+let colorMode: ColorMode = 'athanor'
 const windowBase = (): string => baseColor(colorMode, nativeTheme.shouldUseDarkColors)
 
 /** The color mode: Windows' own theme follows it, and with it every page and window. */

@@ -4,7 +4,7 @@ import { join, normalize, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { INTERNAL_PAGES } from '@shared/types'
 
-export const SCHEME = 'alchemy'
+export const SCHEME = 'athanor'
 
 /** Hosts served from the renderer bundle: the browser UI itself plus the internal pages. */
 const HOSTS = new Set<string>(['shell', 'overlay', ...INTERNAL_PAGES])
@@ -35,13 +35,13 @@ export function serveRendererBundle(ses: Session): void {
 
   ses.protocol.handle(SCHEME, (req) => {
     const url = new URL(req.url)
-    // alchemy://assets/<file>: the user's own files, e.g. a custom background image.
+    // athanor://assets/<file>: the user's own files, e.g. a custom background image.
     if (url.host === 'assets') {
       const name = decodeURIComponent(url.pathname.slice(1))
       if (!/^[\w.-]+$/.test(name)) return new Response('Forbidden', { status: 403 })
       return net.fetch(pathToFileURL(join(userAssetsDir(), name)).toString())
     }
-    // alchemy://wallpaper/<file>: a picture from the folder picked in Settings (#175).
+    // athanor://wallpaper/<file>: a picture from the folder picked in Settings (#175).
     if (url.host === 'wallpaper') {
       const name = decodeURIComponent(url.pathname.slice(1))
       const dir = getSettings().appearance.wallpaperFolder

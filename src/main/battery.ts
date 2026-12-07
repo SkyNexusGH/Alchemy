@@ -4,7 +4,7 @@ import { getSettings, onSettingsChanged } from './settings'
 
 /**
  * Battery saver: on battery (or when switched on), background tabs sleep after 5 minutes
- * and Alchemy's own animations stop.
+ * and Athanor's own animations stop.
  */
 let last = false
 

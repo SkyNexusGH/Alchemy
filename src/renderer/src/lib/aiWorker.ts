@@ -2,7 +2,7 @@
 import { env, pipeline } from '@huggingface/transformers'
 
 /**
- * Alchemy's tiny on-device AI: about 90 MB in all, and it runs on almost any PC.
+ * Athanor's tiny on-device AI: about 90 MB in all, and it runs on almost any PC.
  *  - a 23 MB model finds the passages that best match your question;
  *  - a 65 MB model picks the exact answer out of them.
  * It doesn't write anything of its own: every answer is words quoted from the page, so it

@@ -1,5 +1,5 @@
 /**
- * Small drawings for the error pages, in Alchemy's alchemy style: a sleepy potion when
+ * Small drawings for the error pages, in Athanor's athanor style: a sleepy potion when
  * you're offline, an empty flask when a site can't be found, a cracked shield for unsafe
  * connections, a spilled potion when a page crashed, and an hourglass for slow sites.
  */

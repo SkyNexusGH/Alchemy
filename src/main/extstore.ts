@@ -8,14 +8,14 @@ import { broadcast } from './broadcast'
 import { JsonStore } from './store'
 
 /**
- * Alchemy Extensions (alchemy.extensions.fivenova.org): extensions people publish themselves,
+ * Athanor Extensions (athanor.extensions.fivenova.org): extensions people publish themselves,
  * reviewed by hand before they're listed.
  *
- * Alchemy only trusts the store's list if it's signed with the store's private key; the public
+ * Athanor only trusts the store's list if it's signed with the store's private key; the public
  * half is built in below. Every download is checked against the SHA-256 in that signed list, so
  * nothing gets installed that the store's admin didn't approve, even if a file were swapped.
  */
-export const STORE_URL = (process.env.ALCHEMY_STORE_URL ?? 'https://alchemy.extensions.fivenova.org').replace(/\/$/, '')
+export const STORE_URL = (process.env.ATHANOR_STORE_URL ?? 'https://athanor.extensions.fivenova.org').replace(/\/$/, '')
 const PUBLIC_KEY = 'MCowBQYDK2VwAyEA1DIiEeeJI992iSY7yIYmlGqdzmPoZALmu3Nbgix6iuw='
 
 interface Installed {
@@ -39,7 +39,7 @@ export async function storeCatalog(force = false): Promise<StoreExtension[]> {
   const { payload, signature } = (await res.json()) as { payload: string; signature: string }
   const key = createPublicKey({ key: Buffer.from(PUBLIC_KEY, 'base64'), format: 'der', type: 'spki' })
   if (typeof payload !== 'string' || !verify(null, Buffer.from(payload), key, Buffer.from(String(signature), 'base64'))) {
-    throw new Error('The store’s list isn’t signed properly, so Alchemy won’t trust it.')
+    throw new Error('The store’s list isn’t signed properly, so Athanor won’t trust it.')
   }
   const list = (JSON.parse(payload) as { extensions: StoreExtension[] }).extensions
   cached = { at: Date.now(), list }
@@ -48,7 +48,7 @@ export async function storeCatalog(force = false): Promise<StoreExtension[]> {
 
 export const storeInstalled = (): Record<string, Installed> => registry.data.installed
 
-/** Whether a loaded extension came from the Alchemy store (its store id if so). */
+/** Whether a loaded extension came from the Athanor store (its store id if so). */
 export const storeIdOf = (chromeId: string): string | null =>
   Object.entries(registry.data.installed).find(([, i]) => i.chromeId === chromeId)?.[0] ?? null
 
@@ -89,9 +89,9 @@ export async function installFromStore(storeId: string, parent?: Electron.BaseWi
   if (have && !newer(entry.version, have.version)) return 'already'
   const options: Electron.MessageBoxOptions = {
     type: 'question',
-    message: `Add “${entry.name}” to Alchemy?`,
+    message: `Add “${entry.name}” to Athanor?`,
     detail:
-      `By ${entry.author}, from Alchemy Extensions (reviewed before it was listed).\n\n` +
+      `By ${entry.author}, from Athanor Extensions (reviewed before it was listed).\n\n` +
       (entry.permissions.length ? `It can:\n${entry.permissions.map((p) => `• ${p}`).join('\n')}` : 'It asks for no special permissions.'),
     buttons: ['Add extension', 'Cancel'],
     defaultId: 0,
@@ -130,6 +130,8 @@ export async function removeStoreExtension(storeId: string): Promise<void> {
 export async function initStoreExtensions(): Promise<void> {
   for (const [storeId, i] of Object.entries(registry.data.installed)) {
     try {
+      // Found from the profile folder, not the saved path, so it survives the folder moving (the rename).
+      i.path = join(root(), storeId, i.version)
       const loaded = await session.defaultSession.extensions.loadExtension(i.path, { allowFileAccess: false })
       if (loaded.id !== i.chromeId) {
         i.chromeId = loaded.id
@@ -167,7 +169,7 @@ export async function checkStoreUpdates(): Promise<number> {
   return n
 }
 
-/** A store page link Alchemy acts on: /install/<id>. */
+/** A store page link Athanor acts on: /install/<id>. */
 export function storeInstallId(url: string): string | null {
   if (!url.startsWith(`${STORE_URL}/install/`)) return null
   const id = url.slice(`${STORE_URL}/install/`.length).split(/[?#/]/)[0]

@@ -31,12 +31,12 @@ blockquote { margin: 1em 0; padding-left: 1em; border-left: 3px solid var(--mute
 
 function script(css: string): string {
   return `(() => {
-  const old = document.getElementById('__alchemy_reader')
+  const old = document.getElementById('__athanor_reader')
   if (old) { old.remove(); document.documentElement.style.removeProperty('overflow'); return 'closed' }
   const art = new Readability(document.cloneNode(true)).parse()
   if (!art || !art.content) return 'none'
   const host = document.createElement('div')
-  host.id = '__alchemy_reader'
+  host.id = '__athanor_reader'
   host.style.cssText = 'position:fixed;inset:0;z-index:2147483647'
   const root = host.attachShadow({ mode: 'closed' })
   const sheet = new CSSStyleSheet()

@@ -77,14 +77,14 @@ function PaletteHost(): React.JSX.Element {
 
 // ---- menus -------------------------------------------------------------------------
 
-/** Alchemy's own menus: right-click, app menu, tab menu. Keyboard: arrows, Enter, Esc. */
+/** Athanor's own menus: right-click, app menu, tab menu. Keyboard: arrows, Enter, Esc. */
 /** Icons beside right-click menu items, matched by the item's label. */
 const MENU_ICONS: [RegExp, Icons.Icon][] = [
   [/^Back$/, Icons.ArrowLeft],
   [/^Forward$/, Icons.ArrowRight],
   [/^Reload$/, Icons.RotateCw],
   [/Masked Mode/, Icons.VenetianMask],
-  [/Alchemy Tor/, Icons.Onion],
+  [/Athanor Tor/, Icons.Onion],
   [/new window/i, Icons.AppWindow],
   [/^Open .*new tab|^New tab/, Icons.ExternalLink],
   [/^Copy link|^Copy image address/, Icons.Globe],

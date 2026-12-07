@@ -33,9 +33,9 @@ export function pageContextMenu(bw: BrowserWin, tab: Tab, p: Electron.ContextMen
   if (p.linkURL) {
     const one = (url: string): { tabs: { url: string; title: string; favicon: null; pinned: false }[]; active: number } => ({ tabs: [{ url, title: '', favicon: null, pinned: false }], active: 0 })
     const newWindow: Item = { label: 'New window', click: () => BrowserWin.open({ ...one(p.linkURL), incognito: bw.incognito, tor: bw.tor }) }
-    // With "Hide my IP in Masked Mode" on, Masked Mode is Alchemy Tor, so offer only that.
+    // With "Hide my IP in Masked Mode" on, Masked Mode is Athanor Tor, so offer only that.
     const masked: Item | null = bw.incognito || getSettings().maskedUsesTor ? null : { label: 'Open link in Masked Mode', click: () => BrowserWin.open({ ...one(p.linkURL), incognito: true }) }
-    const tor: Item | null = bw.tor ? null : { label: 'Alchemy Tor', click: () => BrowserWin.open({ ...one(p.linkURL), tor: true }) }
+    const tor: Item | null = bw.tor ? null : { label: 'Athanor Tor', click: () => BrowserWin.open({ ...one(p.linkURL), tor: true }) }
     items.push(
       { label: 'Open link in new tab', click: () => bw.newTab(p.linkURL, { foreground: false, opener: tab }) },
       {
@@ -307,7 +307,7 @@ export function islandMenu(bw: BrowserWin, id: number, x: number, y: number): vo
   )
 }
 
-/** The Alchemy menu: a panel under the logo button. */
+/** The Athanor menu: a panel under the logo button. */
 export function appMenu(bw: BrowserWin, x: number, y: number): void {
   const width = 340
   bw.showOverlay({ x: x - 14, y: y - 6, width: width + 28, height: 640 }, { kind: 'app' }, true)

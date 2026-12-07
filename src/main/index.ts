@@ -28,16 +28,16 @@ registerSchemePrivileges()
 app.setAppUserModelId('com.ovyra.browser')
 
 // Sites treat unknown names in the user agent badly: Google sign-in refuses "Electron", and
-// Twitch sends "Alchemy/…" to its mobile site. Present the plain Chrome user agent the engine
-// really is, with every extra product name (Alchemy, Electron, ovyra, …) removed.
+// Twitch sends "Athanor/…" to its mobile site. Present the plain Chrome user agent the engine
+// really is, with every extra product name (Athanor, Electron, …) removed.
 app.userAgentFallback = plainChromeUserAgent(app.userAgentFallback)
-// Google's sign-in pages refuse Electron whatever the user agent says; there Alchemy shows as Firefox.
+// Google's sign-in pages refuse Electron whatever the user agent says; there Athanor shows as Firefox.
 setupGoogleSignIn()
 
 function plainChromeUserAgent(ua: string): string {
   return ua
     .replace(/\(KHTML, like Gecko\)(?:\s+(?!Chrome\/)\S+\/\S+)+/, '(KHTML, like Gecko)')
-    .replace(/\s(Electron|ovyra|Alchemy)\/\S+/gi, '')
+    .replace(/\s(Electron|ovyra|Alchemy|Athanor)\/\S+/gi, '')
 }
 
 if (!app.requestSingleInstanceLock()) {
@@ -87,7 +87,7 @@ if (!app.requestSingleInstanceLock()) {
     void initFilters()
     // Extensions load before the first window so their content scripts see every tab.
     await initExtensions().catch((err) => console.error('[extensions] failed to start', err))
-    // Extensions from Alchemy Extensions (the store), checked for updates every few hours.
+    // Extensions from Athanor Extensions (the store), checked for updates every few hours.
     await initStoreExtensions().catch((err) => console.error('[store] failed to start', err))
     onRequestBlocked((id, url, tracker) => tabsByContents.get(id)?.recordBlocked(url, tracker))
     // Gold toast and confetti in the window you're using when Aegis passes 1,000, 10,000, …
@@ -111,7 +111,7 @@ if (!app.requestSingleInstanceLock()) {
     // Dev builds expose internals to the debugger (`npm run dev -- --inspect`).
     if (!app.isPackaged) {
       const [bookmarks, history, downloads, importer, engine, sitemods] = await Promise.all([import('./bookmarks'), import('./history'), import('./downloads'), import('./importer'), import('./privacy/engine'), import('./sitemods')])
-      Object.assign(globalThis, { __alchemy: { BrowserWin, bookmarks, history, downloads, importer, engine, sitemods } })
+      Object.assign(globalThis, { __athanor: { BrowserWin, bookmarks, history, downloads, importer, engine, sitemods } })
     }
 
     const url = urlFromArgs(process.argv)
@@ -125,7 +125,7 @@ if (!app.requestSingleInstanceLock()) {
       BrowserWin.focused()?.openInternal('whatsnew')
       updateSettings({ lastSeenVersion: version })
     }
-    // So Windows lists Alchemy under Default apps → Web browser.
+    // So Windows lists Athanor under Default apps → Web browser.
     void registerAsBrowser()
 
     initBatterySaver()

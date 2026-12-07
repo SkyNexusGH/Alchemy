@@ -7,14 +7,14 @@ import { inkOn, readableOn } from './color'
 interface PageContext {
   private: boolean
   workspaceId: string | null
-  /** An Alchemy Tor window. */
+  /** An Athanor Tor window. */
   tor?: boolean
 }
 
 export const useSettings = create<{ settings: Settings | null; context: PageContext; dark: boolean }>(() => ({
   settings: null,
   context: { private: false, workspaceId: null },
-  // Windows' light/dark setting follows Alchemy's mode, so the media query is the truth.
+  // Windows' light/dark setting follows Athanor's mode, so the media query is the truth.
   dark: matchMedia('(prefers-color-scheme: dark)').matches
 }))
 
@@ -27,8 +27,8 @@ function applyTheme(): void {
   const mode = settings.appearance.mode
   const base = context.private ? '#07080a' : baseColor(mode, dark)
   const root = document.documentElement
-  // Dark comes in two shades: Alchemy's navy, or true black.
-  root.dataset.shade = dark ? (mode === 'alchemy' ? 'alchemy' : 'black') : 'light'
+  // Dark comes in two shades: Athanor's navy, or true black.
+  root.dataset.shade = dark ? (mode === 'athanor' ? 'athanor' : 'black') : 'light'
   root.style.setProperty('--accent', accent)
   root.style.setProperty('--accent-ink', inkOn(accent))
   root.style.setProperty('--accent-fg', readableOn(accent, base))
@@ -49,7 +49,7 @@ function applyTheme(): void {
   }
   lastThemeKey = key
 }
-// Battery saver stops Alchemy's own animations while it's on.
+// Battery saver stops Athanor's own animations while it's on.
 let batterySaver = false
 void api.invoke<boolean>('battery:state').then((on) => {
   batterySaver = on
@@ -74,7 +74,7 @@ export function useWorkspace(): Workspace | undefined {
 /** The background image URL for the new tab page (null for a plain background). */
 export function backgroundUrl(settings: Settings, thumb = false): string | null {
   const a = settings.appearance
-  if (a.background === 'custom') return a.customBackground ? `alchemy://assets/${a.customBackground}` : null
+  if (a.background === 'custom') return a.customBackground ? `athanor://assets/${a.customBackground}` : null
   // A folder: the new tab page picks the picture itself.
   if (a.background === 'folder') return null
   const preset = THEME_PRESETS.find((p) => p.id === a.background)

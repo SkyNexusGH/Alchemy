@@ -65,7 +65,7 @@ export async function remoteSuggestions(text: string, engine?: SearchEngineId): 
   inflight?.abort()
   const controller = new AbortController()
   inflight = controller
-  suggestSession ??= session.fromPartition('alchemy-suggest', { cache: false })
+  suggestSession ??= session.fromPartition('athanor-suggest', { cache: false })
   try {
     const res = await suggestSession.fetch(endpoint.replace('%s', encodeURIComponent(q)), {
       signal: controller.signal,

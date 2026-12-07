@@ -3,14 +3,14 @@ import { JsonStore } from './store'
 import type { Tab } from './tab'
 
 /**
- * Alchemy's floating video player. Instead of Chromium's picture-in-picture window, the
+ * Athanor's floating video player. Instead of Chromium's picture-in-picture window, the
  * whole tab moves into a small window that keeps putting itself back on top, so a video
  * stays visible over borderless-fullscreen games. Inside the page, the video (marked by
- * the video toolbar with data-alchemy-float) is stretched over everything else.
+ * the video toolbar with data-athanor-float) is stretched over everything else.
  */
 
 const VIDEO_CSS = `
-  [data-alchemy-float] {
+  [data-athanor-float] {
     position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important;
     max-width: none !important; max-height: none !important; margin: 0 !important; transform: none !important;
     z-index: 2147483646 !important; object-fit: contain !important; background: #000 !important;
@@ -18,7 +18,7 @@ const VIDEO_CSS = `
   html, body { overflow: hidden !important; background: #000 !important; }
   /* The video may sit inside its own stacking context, under site headers: hide the rest. */
   body * { visibility: hidden !important; }
-  body [data-alchemy-float] { visibility: visible !important; }
+  body [data-athanor-float] { visibility: visible !important; }
 `
 
 // The strip along the top: drag to move, see-through level, click-through, back to the tab,
@@ -34,15 +34,15 @@ const barHtml = (opacity: number, clickThrough: boolean): string => `<!doctype h
   a:hover { background: rgba(255,255,255,.28); }
   a.on { background: #ec4856; }
   span { margin-right: auto; padding-left: 4px; opacity: .8; }
-</style><span>Alchemy</span>
-<a href="https://float.alchemy/opacity" title="How see-through the player is">${Math.round(opacity * 100)}%</a>
-<a href="https://float.alchemy/through" class="${clickThrough ? 'on' : ''}" title="Clicks go through the video to what's behind it (this strip stays clickable)">Click-through</a>
-<a href="https://float.alchemy/back">Back to tab</a><a href="https://float.alchemy/close">✕</a>`
+</style><span>Athanor</span>
+<a href="https://float.athanor/opacity" title="How see-through the player is">${Math.round(opacity * 100)}%</a>
+<a href="https://float.athanor/through" class="${clickThrough ? 'on' : ''}" title="Clicks go through the video to what's behind it (this strip stays clickable)">Click-through</a>
+<a href="https://float.athanor/back">Back to tab</a><a href="https://float.athanor/close">✕</a>`
 
 // #580 Finer steps: each click makes it a little more see-through, then back to solid.
 const floatSheet = (css: string): string => `(() => {
-  let s = window.__alchemyFloat
-  if (!s) s = window.__alchemyFloat = new CSSStyleSheet()
+  let s = window.__athanorFloat
+  if (!s) s = window.__athanorFloat = new CSSStyleSheet()
   if (!document.adoptedStyleSheets.includes(s)) document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]
   s.replaceSync(${JSON.stringify(css)})
 })()`
@@ -101,9 +101,9 @@ export async function markPlayingVideo(tab: Tab, opts: { auto?: boolean } = {}):
           .filter((v) => !auto || (!v.muted && v.volume > 0 && (v.duration === Infinity || !(v.duration < 60))))
         vs.sort((a, b) => b.offsetWidth * b.offsetHeight - a.offsetWidth * a.offsetHeight)
         if (!vs[0]) return false
-        vs[0].setAttribute('data-alchemy-float', '')
+        vs[0].setAttribute('data-athanor-float', '')
         // Its shape, so the player can keep it while you resize.
-        vs[0].setAttribute('data-alchemy-ratio', String((vs[0].videoWidth || 16) / (vs[0].videoHeight || 9)))
+        vs[0].setAttribute('data-athanor-ratio', String((vs[0].videoWidth || 16) / (vs[0].videoHeight || 9)))
         return true
       })()`
     )
@@ -129,7 +129,7 @@ export function floatTab(tab: Tab, onBack: () => void): void {
     fullscreenable: false,
     skipTaskbar: true,
     backgroundColor: '#000000',
-    title: tab.title || 'Alchemy video',
+    title: tab.title || 'Athanor video',
     minWidth: 240,
     minHeight: 135
   })
@@ -171,7 +171,7 @@ export function floatTab(tab: Tab, onBack: () => void): void {
   win.on('resize', fit)
   // #577 Resizing from any edge or corner keeps the video's shape (the top strip aside).
   void tab.wc
-    ?.executeJavaScript(`Number(document.querySelector('[data-alchemy-float]')?.getAttribute('data-alchemy-ratio')) || 0`)
+    ?.executeJavaScript(`Number(document.querySelector('[data-athanor-float]')?.getAttribute('data-athanor-ratio')) || 0`)
     .then((ratio: number) => {
       if (ratio > 0.3 && ratio < 4 && !win.isDestroyed()) {
         win.setAspectRatio(ratio)
@@ -266,7 +266,7 @@ export function unfloatTab(tab: Tab, opts: { pause?: boolean; closing?: boolean 
     if (entry.css) void wc.executeJavaScriptInIsolatedWorld(1002, [{ code: floatSheet('') }]).catch(() => {})
     void wc
       .executeJavaScript(
-        `(() => { const v = document.querySelector('[data-alchemy-float]'); if (!v) return; ${opts.pause ? 'v.pause();' : ''} v.removeAttribute('data-alchemy-float') })()`
+        `(() => { const v = document.querySelector('[data-athanor-float]'); if (!v) return; ${opts.pause ? 'v.pause();' : ''} v.removeAttribute('data-athanor-float') })()`
       )
       .catch(() => {})
   }

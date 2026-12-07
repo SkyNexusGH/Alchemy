@@ -1,11 +1,11 @@
-# Alchemy privacy policy
+# Athanor privacy policy
 
-**Short version: Alchemy has no servers, no accounts, no analytics and no telemetry. Everything you do stays on your
-computer.** This page lists every connection Alchemy itself makes, so you can check that for yourself in the source code.
+**Short version: Athanor has no servers, no accounts, no analytics and no telemetry. Everything you do stays on your
+computer.** This page lists every connection Athanor itself makes, so you can check that for yourself in the source code.
 
-## What Alchemy stores, and where
+## What Athanor stores, and where
 
-Everything lives in your Windows profile, in `%APPDATA%\Alchemy`, and nowhere else:
+Everything lives in your Windows profile, in `%APPDATA%\Athanor`, and nowhere else:
 
 | What | File | Notes |
 | --- | --- | --- |
@@ -17,23 +17,23 @@ Everything lives in your Windows profile, in `%APPDATA%\Alchemy`, and nowhere el
 | Cookies, site data, cache | Chromium's own folders | Cookies are encrypted with Windows' data protection (DPAPI) |
 | Ad-blocking filter lists | `filters-full.bin` | Public lists, nothing personal |
 
-Private windows keep everything in memory and write nothing to disk. Uninstalling Alchemy leaves this folder in place
+Private windows keep everything in memory and write nothing to disk. Uninstalling Athanor leaves this folder in place
 so a reinstall keeps your data; delete the folder to remove it completely.
 
-## Every connection Alchemy makes on its own
+## Every connection Athanor makes on its own
 
-Apart from the websites you visit, Alchemy only ever connects to:
+Apart from the websites you visit, Athanor only ever connects to:
 
 | Where | Why | What it sends |
 | --- | --- | --- |
 | The filter list hosts (EasyList, uBlock Origin's lists on GitHub, Peter Lowe's list, URLhaus, the NoCoin miner list) | Download ad and tracker blocking lists, about once a day | Nothing but a normal download request; no cookies |
-| `github.com` (Alchemy's releases) | Check for and download updates, every few hours | Nothing but a normal download request; no cookies |
+| `github.com` (Athanor's releases) | Check for and download updates, every few hours | Nothing but a normal download request; no cookies |
 | Your search engine's suggestion service | Search suggestions while you type in the address bar | What you type, **only** with suggestions on (Settings → New Tab & Search), from a separate session without your cookies |
 | The sites in your sidebar | Fetch their icons once, so the sidebar looks right | A request for `/favicon.ico`, without cookies |
 | The Chrome Web Store | Only when you install or update an extension | The extension's ID |
-| The Tor network | Only while an Alchemy Tor window is open | Tor's own encrypted traffic. If Tor can't connect, Alchemy uses Snowflake bridges, which reach Tor through volunteer proxies and a CDN |
+| The Tor network | Only while an Athanor Tor window is open | Tor's own encrypted traffic. If Tor can't connect, Athanor uses Snowflake bridges, which reach Tor through volunteer proxies and a CDN |
 
-There is no crash reporting, usage tracking, "phone home", experiment system, or advertising ID. Alchemy is built on
+There is no crash reporting, usage tracking, "phone home", experiment system, or advertising ID. Athanor is built on
 Electron, which (unlike Google Chrome) contains none of Google's services: no Safe Browsing lookups, no sync, no usage
 statistics.
 
@@ -48,21 +48,21 @@ statistics.
 - DNS over HTTPS whenever your DNS provider supports it
 - Search suggestions sent without cookies
 
-## Alchemy Tor
+## Athanor Tor
 
-Alchemy Tor windows send all of their traffic through the Tor network, using the Tor Expert Bundle from the Tor Project
+Athanor Tor windows send all of their traffic through the Tor network, using the Tor Expert Bundle from the Tor Project
 (bundled with the installer and checked against the Tor Project's published checksums). Sites see a Tor exit address
 instead of yours. Like Masked Mode, nothing from these windows is kept after you close them. Sidebar sites don't go
-through Tor, so they're hidden in these windows. Alchemy Tor protects your IP address; it is not Tor Browser, which
+through Tor, so they're hidden in these windows. Athanor Tor protects your IP address; it is not Tor Browser, which
 also guards against browser fingerprinting.
 
 ## Extensions
 
 Chrome extensions you install can read and change websites according to their permissions, the same as in Chrome.
-Alchemy asks before installing one. Extensions are not loaded in private windows.
+Athanor asks before installing one. Extensions are not loaded in private windows.
 
 ## Open source
 
-Alchemy's full source code is public at <https://github.com/SkyNexusGH/Alchemy>, so anyone can verify everything on this
-page. If you find Alchemy sending something not listed here, please [open an issue](https://github.com/SkyNexusGH/Alchemy/issues):
+Athanor's full source code is public at <https://github.com/SkyNexusGH/Alchemy>, so anyone can verify everything on this
+page. If you find Athanor sending something not listed here, please [open an issue](https://github.com/SkyNexusGH/Alchemy/issues):
 it's a bug.

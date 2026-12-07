@@ -29,7 +29,7 @@ const COLLECT = `(() => {
     }
   })
   while (walker.nextNode() && nodes.length < ${MAX_NODES}) nodes.push(walker.currentNode)
-  window.__alchemyTx = { nodes, original: nodes.map((n) => n.nodeValue) }
+  window.__athanorTx = { nodes, original: nodes.map((n) => n.nodeValue) }
   return nodes.map((n) => n.nodeValue)
 })()`
 
@@ -69,7 +69,7 @@ export async function translatePage(wc: WebContents, target: string): Promise<{ 
         return orig.match(/^\s*/)![0] + text + orig.match(/\s*$/)![0]
       })
       await wc.executeJavaScript(
-        `(() => { const tx = window.__alchemyTx; if (!tx) return; const out = ${JSON.stringify(out)}; out.forEach((t, i) => { const n = tx.nodes[${start} + i]; if (n) n.nodeValue = t }) })()`,
+        `(() => { const tx = window.__athanorTx; if (!tx) return; const out = ${JSON.stringify(out)}; out.forEach((t, i) => { const n = tx.nodes[${start} + i]; if (n) n.nodeValue = t }) })()`,
         true
       )
       return true
@@ -91,7 +91,7 @@ export async function translatePage(wc: WebContents, target: string): Promise<{ 
 /** Puts the page's original text back. */
 export async function restorePage(wc: WebContents): Promise<void> {
   await wc
-    .executeJavaScript(`(() => { const tx = window.__alchemyTx; if (!tx) return; tx.nodes.forEach((n, i) => { n.nodeValue = tx.original[i] }); delete window.__alchemyTx })()`, true)
+    .executeJavaScript(`(() => { const tx = window.__athanorTx; if (!tx) return; tx.nodes.forEach((n, i) => { n.nodeValue = tx.original[i] }); delete window.__athanorTx })()`, true)
     .catch(() => {})
 }
 

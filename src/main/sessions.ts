@@ -47,7 +47,7 @@ let privateSession: Session | null = null
  */
 export function getPrivateSession(): Session {
   if (!privateSession) {
-    privateSession = session.fromPartition('alchemy-private', { cache: true })
+    privateSession = session.fromPartition('athanor-private', { cache: true })
     setupBrowsingSession(privateSession, { incognito: true })
   }
   return privateSession

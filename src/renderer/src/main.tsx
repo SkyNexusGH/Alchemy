@@ -9,7 +9,7 @@ import { createRoot } from 'react-dom/client'
 import './lib/settings'
 import './lib/ripple'
 
-// One bundle serves every alchemy:// host; each loads only the code for its own page.
+// One bundle serves every athanor:// host; each loads only the code for its own page.
 const pages: Record<string, LazyExoticComponent<ComponentType>> = {
   shell: lazy(() => import('./shell/Shell')),
   overlay: lazy(() => import('./overlay/Overlay')),

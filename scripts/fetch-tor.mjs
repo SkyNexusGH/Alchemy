@@ -2,7 +2,7 @@
 // against the Tor Project's published SHA-256 sums, and unpacks it into build-tor/, which the
 // installer ships as resources/tor (see "extraResources" in package.json).
 //
-// Runs on GitHub's servers during a release (.github/workflows/release.yml), so Alchemy can
+// Runs on GitHub's servers during a release (.github/workflows/release.yml), so Athanor can
 // offer Tor even to people whose network blocks torproject.org.
 //
 //   node scripts/fetch-tor.mjs [version]

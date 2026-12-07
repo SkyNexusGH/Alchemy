@@ -1,6 +1,6 @@
 /**
  * Sign-in pages ask for passkeys "conditionally": the browser is meant to offer them quietly
- * in the username field's autofill list. Alchemy's engine has no such list, so on Windows
+ * in the username field's autofill list. Athanor's engine has no such list, so on Windows
  * the request opened the full Windows Security passkey dialog on every sign-in page, even
  * when you weren't signing in with that account. Here conditional requests are reported as
  * unsupported and never answered, so sites fall back to their usual sign-in. A passkey you
@@ -46,7 +46,7 @@ export function quietPasskeys(): void {
   Object.defineProperty(CredentialsContainer.prototype, 'get', { value: quietGet, writable: true, configurable: true })
 }
 
-/** On Google's sign-in page Alchemy presents itself as Firefox, which has no navigator.userAgentData. */
+/** On Google's sign-in page Athanor presents itself as Firefox, which has no navigator.userAgentData. */
 export function hideClientHints(): void {
   try {
     delete (Navigator.prototype as unknown as Record<string, unknown>).userAgentData

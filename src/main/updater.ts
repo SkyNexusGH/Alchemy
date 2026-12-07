@@ -10,7 +10,7 @@ import { broadcast } from './broadcast'
  */
 
 const CHECK_EVERY = 3600_000
-/** Coming back to Alchemy checks again if the last check is older than this. */
+/** Coming back to Athanor checks again if the last check is older than this. */
 const RECHECK_ON_FOCUS = 15 * 60_000
 let lastCheck = 0
 let state: UpdateState = { status: app.isPackaged ? 'idle' : 'disabled' }
@@ -47,7 +47,7 @@ export function initUpdater(onReady: () => void): void {
   // Give startup a head start before touching the network.
   setTimeout(() => void checkForUpdates(), 15_000)
   setInterval(() => void checkForUpdates(), CHECK_EVERY)
-  // A release published while Alchemy is open is found the next time you come back to it,
+  // A release published while Athanor is open is found the next time you come back to it,
   // instead of hours later.
   app.on('browser-window-focus', () => {
     if (Date.now() - lastCheck > RECHECK_ON_FOCUS) void checkForUpdates()

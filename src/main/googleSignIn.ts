@@ -3,7 +3,7 @@ import { app, type WebContents } from 'electron'
 /**
  * Google refuses to sign in from browsers built on Electron ("This browser or app may not be
  * secure"), even with a plain Chrome user agent. Its sign-in pages do accept Firefox, so on
- * accounts.google.com Alchemy presents itself as Firefox: the user agent header and
+ * accounts.google.com Athanor presents itself as Firefox: the user agent header and
  * navigator.userAgent say Firefox, and the Chrome-only client hints (Sec-CH-UA headers,
  * navigator.userAgentData) are left out so nothing contradicts it. Other browsers built on
  * Electron (Min, Ferdium) do the same. Everywhere else stays plain Chrome.

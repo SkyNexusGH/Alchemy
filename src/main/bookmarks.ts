@@ -147,7 +147,7 @@ export function exportHtml(): string {
       )
       .join('')
   const roots = ROOTS.map((r) => `    <DT><H3${r.id === BAR_ID ? ' PERSONAL_TOOLBAR_FOLDER="true"' : ''}>${esc(r.title)}</H3>\n    <DL><p>\n${walk(r.id, '        ')}    </DL><p>\n`).join('')
-  return `<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<!-- This is an automatically generated file. Exported from Alchemy. -->\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n${roots}</DL><p>\n`
+  return `<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<!-- This is an automatically generated file. Exported from Athanor. -->\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n${roots}</DL><p>\n`
 }
 
 /** Reads a bookmark file into a new folder in Other bookmarks. Returns how many were added. */

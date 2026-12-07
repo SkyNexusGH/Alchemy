@@ -151,7 +151,7 @@ const tag = (xml: string, name: string): string | null => {
 async function readFeed(url: string): Promise<NewsItem[]> {
   const hit = newsCache.get(url)
   if (hit && Date.now() - hit.at < 20 * 60_000) return hit.items
-  const xml = await (await fetch(url, { headers: { 'User-Agent': 'Alchemy browser news widget' } })).text()
+  const xml = await (await fetch(url, { headers: { 'User-Agent': 'Athanor browser news widget' } })).text()
   const source = tag(xml.split(/<(item|entry)[\s>]/i)[0], 'title') ?? new URL(url).hostname.replace(/^www\./, '')
   const blocks = xml.match(/<(item|entry)[\s>][\s\S]*?<\/(item|entry)>/gi) ?? []
   const items = blocks.slice(0, 8).flatMap((b) => {

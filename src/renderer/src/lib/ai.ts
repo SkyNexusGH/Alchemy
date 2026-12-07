@@ -21,7 +21,7 @@ export interface AiDownload {
   totalMB: number
 }
 
-/** Below this the model is guessing, so Alchemy says it couldn't find an answer. */
+/** Below this the model is guessing, so Athanor says it couldn't find an answer. */
 export const CONFIDENT = 0.12
 /** Below this an answer is shown, marked "Not sure". */
 export const SURE = 0.35
@@ -29,8 +29,8 @@ export const SURE = 0.35
 let worker: Worker | null = null
 let nextId = 1
 const files = new Map<string, { loaded: number; total: number }>()
-const READY_KEY = 'alchemy-ai-ready'
-const SMART_KEY = 'alchemy-ai-smart-ready'
+const READY_KEY = 'athanor-ai-ready'
+const SMART_KEY = 'athanor-ai-smart-ready'
 /** Requests waiting on the worker, so pausing a download can end them. */
 const waiting = new Map<number, (err: Error) => void>()
 

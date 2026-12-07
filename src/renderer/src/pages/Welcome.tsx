@@ -23,7 +23,7 @@ import { backgroundUrl, saveAppearance, saveSettings, useSettings } from '../lib
 import { BrandLogo, setPageIcon } from '../lib/ui'
 import { ImportButtons, Segmented, ThemeGrid } from './Settings'
 
-document.title = 'Welcome to Alchemy'
+document.title = 'Welcome to Athanor'
 setPageIcon('<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>')
 
 interface Step {
@@ -72,7 +72,7 @@ const STEPS: Step[] = [
   {
     id: 'look',
     icon: Sparkle,
-    title: 'Welcome to Alchemy',
+    title: 'Welcome to Athanor',
     text: 'A fast, private browser that’s yours to shape. Start with a look and an accent color; you can change both any time.',
     body: (s) => (
       <>
@@ -82,7 +82,7 @@ const STEPS: Step[] = [
             onChange={(mode) => saveAppearance({ mode })}
             options={[
               { value: 'light', label: 'Light', icon: Sun },
-              { value: 'alchemy', label: 'Alchemy', icon: LogoMark },
+              { value: 'athanor', label: 'Athanor', icon: LogoMark },
               { value: 'dark', label: 'Dark', icon: Moon },
               { value: 'system', label: 'System', icon: Monitor }
             ]}
@@ -115,7 +115,7 @@ const STEPS: Step[] = [
     id: 'privacy',
     icon: Shield,
     title: 'How strict should Aegis be?',
-    text: 'Aegis, Alchemy’s blocker, uses the same lists as uBlock Origin. You can change the level for any site later.',
+    text: 'Aegis, Athanor’s blocker, uses the same lists as uBlock Origin. You can change the level for any site later.',
     body: (s) => (
       <div className="wz-options column">
         {PRIVACY_LEVELS.map((l) => (
@@ -190,7 +190,7 @@ export default function Welcome(): React.JSX.Element {
   const bg = backgroundUrl(settings)
   const finish = async (): Promise<void> => {
     await saveSettings({ onboarded: true })
-    void api.invoke('page:navigate', 'alchemy://newtab/')
+    void api.invoke('page:navigate', 'athanor://newtab/')
   }
 
   return (

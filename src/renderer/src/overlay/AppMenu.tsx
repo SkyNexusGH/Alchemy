@@ -41,7 +41,7 @@ const TILES: { cmd: string; label: string; icon: Icon; hint?: string }[] = [
   { cmd: 'extensions', label: 'Extensions', icon: Puzzle }
 ]
 
-/** The Alchemy menu, opened from the logo: quick actions, workspaces, extensions and the look. */
+/** The Athanor menu, opened from the logo: quick actions, workspaces, extensions and the look. */
 export function AppMenu(): React.JSX.Element {
   const [info, setInfo] = useState<AppMenuInfo | null>(null)
   const settings = useSettings((s) => s.settings)
@@ -72,7 +72,7 @@ export function AppMenu(): React.JSX.Element {
       <div className="am-head">
         <BrandLogo size={36} />
         <div className="am-title">
-          <b>Alchemy</b>
+          <b>Athanor</b>
           <span>
             {info ? `Version ${info.version}` : ''}
             {info?.update.status === 'downloading' && ` · downloading update ${Math.round(info.update.percent ?? 0)}%`}
@@ -127,7 +127,7 @@ export function AppMenu(): React.JSX.Element {
       </div>
 
       <div className="am-foot">
-        <button onClick={() => run('new-tor')} title="New Alchemy Tor window (hides your IP)" aria-label="New Alchemy Tor window">
+        <button onClick={() => run('new-tor')} title="New Athanor Tor window (hides your IP)" aria-label="New Athanor Tor window">
           <Onion size={16} />
         </button>
         <button onClick={() => run('find')} title="Find in page (Ctrl+F)" aria-label="Find in page">
@@ -149,8 +149,8 @@ export function AppMenu(): React.JSX.Element {
 
       {info && (
         <div className="am-stats">
-          {/* Mana: how much of the computer's memory Alchemy is using. */}
-          <span className="am-mana" title={`Alchemy is using ${info.memoryMB.toLocaleString()} MB of ${Math.round(info.totalMB / 1024)} GB`}>
+          {/* Mana: how much of the computer's memory Athanor is using. */}
+          <span className="am-mana" title={`Athanor is using ${info.memoryMB.toLocaleString()} MB of ${Math.round(info.totalMB / 1024)} GB`}>
             <i style={{ width: `${Math.min(100, (info.memoryMB / Math.max(1, info.totalMB)) * 100 * 4)}%` }} />
             <b>{info.memoryMB >= 1024 ? `${(info.memoryMB / 1024).toFixed(1)} GB` : `${info.memoryMB} MB`}</b>
           </span>

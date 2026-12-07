@@ -2,14 +2,14 @@ import { Globe, Logo as LogoMark } from './icons'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { hostOf } from '@shared/url'
 
-/** The Alchemy mark, in one color (the current text color unless given). */
+/** The Athanor mark, in one color (the current text color unless given). */
 export function Logo({ size = 22, color }: { size?: number; color?: string }): React.JSX.Element {
   return <LogoMark size={size} style={color ? { color } : undefined} />
 }
 
-/** The Alchemy in-app icon (public/alchemy-icon.svg), drawn in the current accent color. */
+/** The Athanor in-app icon (public/athanor-icon.svg), drawn in the current accent color. */
 export function BrandLogo({ size = 64 }: { size?: number }): React.JSX.Element {
-  return <span className="brand-logo" role="img" aria-label="Alchemy" style={{ width: size, height: size }} />
+  return <span className="brand-logo" role="img" aria-label="Athanor" style={{ width: size, height: size }} />
 }
 
 /** A site icon that falls back to a colorful letter tile when there's no favicon. */

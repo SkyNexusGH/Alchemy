@@ -1,5 +1,5 @@
 # Fetches and checks the Tor Expert Bundle (scripts/fetch-tor.mjs) and keeps it as a build
-# artifact, for trying Alchemy Tor in development on networks that block torproject.org.
+# artifact, for trying Athanor Tor in development on networks that block torproject.org.
 name: Fetch Tor
 
 on:

@@ -13,7 +13,7 @@ interface FrameConfig extends PrivacyConfig {
 
 // Runs in every frame of every web page, before the page's own scripts.
 if (location.protocol === 'https:' || location.protocol === 'http:') {
-  const config = ipcRenderer.sendSync('alchemy:frame', location.href) as FrameConfig | null
+  const config = ipcRenderer.sendSync('athanor:frame', location.href) as FrameConfig | null
 
   // Ad-blocking scriptlets (uBlock's YouTube rules and friends) have to be in place before
   // the page reads its own data, so they run right now, in the page's world, past its CSP.
@@ -27,11 +27,11 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
   }
 
   // Paste protection reports what it stopped from the page's world through this event.
-  window.addEventListener('__alchemy_clipboard_blocked', () => ipcRenderer.send('alchemy:clipboard-blocked'))
+  window.addEventListener('__athanor_clipboard_blocked', () => ipcRenderer.send('athanor:clipboard-blocked'))
 
   // Camera, microphone and screen use, for the red dot on the tab.
-  window.addEventListener('__alchemy_capture_on', () => ipcRenderer.send('alchemy:capture', true))
-  window.addEventListener('__alchemy_capture_off', () => ipcRenderer.send('alchemy:capture', false))
+  window.addEventListener('__athanor_capture_on', () => ipcRenderer.send('athanor:capture', true))
+  window.addEventListener('__athanor_capture_off', () => ipcRenderer.send('athanor:capture', false))
   try {
     contextBridge.executeInMainWorld({ func: watchCapture })
   } catch {

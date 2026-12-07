@@ -37,7 +37,7 @@ function describe(): { icon: typeof CloudOff; title: string; text: string; art: 
       art: 'unsafe',
       icon: ShieldAlert,
       title: "This connection isn't private",
-      text: `${host}'s security certificate isn't valid, so someone could be intercepting your connection. Alchemy stopped loading it to keep you safe.`
+      text: `${host}'s security certificate isn't valid, so someone could be intercepting your connection. Athanor stopped loading it to keep you safe.`
     }
   if (n === -102)
     return { art: 'missing', icon: CloudOff, title: "This site can't be reached", text: `${host} refused to connect.` }
@@ -90,7 +90,7 @@ function Failure(): React.JSX.Element {
           </button>
         )}
         {secure && (
-          <button className="btn primary" onClick={() => (history.length > 1 ? history.back() : api.invoke('page:navigate', 'alchemy://newtab/'))}>
+          <button className="btn primary" onClick={() => (history.length > 1 ? history.back() : api.invoke('page:navigate', 'athanor://newtab/'))}>
             Go back to safety
           </button>
         )}

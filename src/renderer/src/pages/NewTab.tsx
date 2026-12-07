@@ -30,7 +30,7 @@ export default function NewTab(): React.JSX.Element {
   useEffect(() => void api.invoke<boolean>('battery:state').then(setSaving), [])
 
   useEffect(() => {
-    if (isPrivate) document.title = isTor ? 'Alchemy Tor' : 'Masked Mode'
+    if (isPrivate) document.title = isTor ? 'Athanor Tor' : 'Masked Mode'
   }, [isPrivate, isTor])
   useEffect(() => {
     if (!dial.length) return
@@ -42,7 +42,7 @@ export default function NewTab(): React.JSX.Element {
   if (!settings) return <div className="ntp" />
   const a = settings.appearance
   // Masked Mode always has its own background (the masquerade mask).
-  const bg = isPrivate ? '/backgrounds/masked.jpg' : a.background === 'folder' ? (folderPic ? `alchemy://wallpaper/${encodeURIComponent(folderPic)}` : null) : backgroundUrl(settings)
+  const bg = isPrivate ? '/backgrounds/masked.jpg' : a.background === 'folder' ? (folderPic ? `athanor://wallpaper/${encodeURIComponent(folderPic)}` : null) : backgroundUrl(settings)
   const video = !!bg && /\.(mp4|webm)$/i.test(bg)
   const minimal = !!a.minimal && !isPrivate
   const hour12 = a.clockHours === '12' ? true : a.clockHours === '24' ? false : undefined
@@ -91,10 +91,10 @@ export default function NewTab(): React.JSX.Element {
                   <button className="hide-ip-open tor-identity" onClick={() => void api.invoke('tor:newIdentity')}>
                     New identity
                   </button>
-                  <b>You’re using Alchemy Tor</b>
+                  <b>You’re using Athanor Tor</b>
                   <p>
                     This window goes through the Tor network, so sites and your internet provider can’t see your real IP
-                    address, and Alchemy forgets everything from it when you close it. It’s slower than normal browsing.
+                    address, and Athanor forgets everything from it when you close it. It’s slower than normal browsing.
                     For the strongest protection against tracking, use Tor Browser.
                   </p>
                 </>
@@ -102,7 +102,7 @@ export default function NewTab(): React.JSX.Element {
                 <>
                   <b>You’re in Masked Mode</b>
                   <p>
-                    When you close every Masked Mode window, Alchemy forgets its history, cookies, site data and form
+                    When you close every Masked Mode window, Athanor forgets its history, cookies, site data and form
                     entries. Downloads and bookmarks are kept.
                   </p>
                   <HideIpRow />
@@ -195,7 +195,7 @@ function greeting(now: Date): string {
   return 'Up late'
 }
 
-/** A gentle reminder while Alchemy isn't the default browser (turn off in Settings). */
+/** A gentle reminder while Athanor isn't the default browser (turn off in Settings). */
 function DefaultBrowserCard(): React.JSX.Element | null {
   const [show, setShow] = useState(false)
   useEffect(() => {
@@ -208,7 +208,7 @@ function DefaultBrowserCard(): React.JSX.Element | null {
   }
   return (
     <div className="default-card">
-      <span>Make Alchemy your default browser?</span>
+      <span>Make Athanor your default browser?</span>
       <button className="btn primary small" onClick={() => {
         void api.invoke('defaultbrowser:open')
         dismiss(false)

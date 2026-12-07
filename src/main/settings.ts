@@ -2,7 +2,7 @@ import { PANEL_PRESETS, type Appearance, type CustomEngine, type Performance, ty
 import { JsonStore } from './store'
 
 const DEFAULT_APPEARANCE: Appearance = {
-  mode: 'alchemy',
+  mode: 'athanor',
   background: 'default',
   customBackground: null,
   accent: '#ec4856',
@@ -150,7 +150,7 @@ function migrate(s: Settings & Record<string, unknown>): void {
     return {
       id: w.id,
       name: w.name,
-      // Emoji icons became Alchemy's own icons; anything unknown falls back to the letter.
+      // Emoji icons became Athanor's own icons; anything unknown falls back to the letter.
       icon: isIconId ? old.icon : w.id === DEFAULT_WORKSPACE ? 'home' : '',
       accent: w.accent !== undefined ? w.accent : w.id === DEFAULT_WORKSPACE ? null : (OLD_THEME_ACCENTS[old.theme ?? ''] ?? null)
     }
@@ -158,16 +158,22 @@ function migrate(s: Settings & Record<string, unknown>): void {
   // The original default speed dial is replaced by the new defaults, unless edited.
   const OLD_DIAL = ['yt', 'gh', 'rd', 'wk', 'gm', 'tw']
   if (s.speedDial.length && s.speedDial.every((d) => OLD_DIAL.includes(d.id))) s.speedDial = DEFAULT_SPEED_DIAL
-  // v2: "dark" used to be the navy look, which is now its own mode, Alchemy; dark is true black.
+  // v2: "dark" used to be the navy look, which is now its own mode, Athanor; dark is true black.
   if ((s.version ?? 1) < 2) {
-    if (s.appearance.mode === 'dark') s.appearance.mode = 'alchemy'
+    if (s.appearance.mode === 'dark') s.appearance.mode = 'athanor'
     s.version = 2
   }
   // v3: the navy mode and its plain theme lost their old Ovyra names.
   if ((s.version ?? 1) < 3) {
-    if ((s.appearance.mode as string) === 'ovyra') s.appearance.mode = 'alchemy'
-    if (s.appearance.background === 'plain-ovyra') s.appearance.background = 'plain-alchemy'
+    if ((s.appearance.mode as string) === 'ovyra') s.appearance.mode = 'athanor'
+    if (s.appearance.background === 'plain-ovyra') s.appearance.background = 'plain-athanor'
     s.version = 3
+  }
+  // v4: Alchemy became Athanor, and so did the navy mode and its plain theme.
+  if ((s.version ?? 1) < 4) {
+    if ((s.appearance.mode as string) === 'alchemy') s.appearance.mode = 'athanor'
+    if ((s.appearance.background as string) === 'plain-alchemy') s.appearance.background = 'plain-athanor'
+    s.version = 4
   }
 }
 

@@ -1,6 +1,6 @@
-<p align="center"><img src="resources/icon.png" width="96" alt="Alchemy logo"></p>
+<p align="center"><img src="resources/icon.png" width="96" alt="Athanor logo"></p>
 
-<h1 align="center">Alchemy</h1>
+<h1 align="center">Athanor</h1>
 
 <p align="center">A fast, private, colorful browser for Windows: Opera's best ideas, Brave-level privacy, real Chromium underneath.</p>
 
@@ -20,8 +20,8 @@
 
 ## Install
 
-Download `Alchemy-Setup-x.y.z.exe` from the [latest release](https://github.com/SkyNexusGH/Alchemy/releases/latest) and run it.
-Alchemy checks for new versions every few hours, downloads them quietly, and shows an **Update** button when one is ready
+Download `Athanor-Setup-x.y.z.exe` from the [latest release](https://github.com/SkyNexusGH/Alchemy/releases/latest) and run it.
+Athanor checks for new versions every few hours, downloads them quietly, and shows an **Update** button when one is ready
 (it also installs on the next restart).
 
 > The installer isn't code-signed yet, so Windows SmartScreen may warn the first time: choose *More info → Run anyway*.
@@ -32,7 +32,7 @@ Alchemy checks for new versions every few hours, downloads them quietly, and sho
 npm install
 npm run dev        # run with hot reload
 npm run typecheck
-npm run dist       # build dist/Alchemy-Setup-<version>.exe locally
+npm run dist       # build dist/Athanor-Setup-<version>.exe locally
 ```
 
 ## Releasing an update
@@ -55,7 +55,7 @@ it as a GitHub Release. Every installed copy picks it up automatically.
 
 ## Privacy and license
 
-Alchemy is created by SkyNexusHD (SNHD) and [FiveNova](https://fivenova.org). It is free and open source under the
+Athanor is created by SkyNexusHD (SNHD) and [FiveNova](https://fivenova.org). It is free and open source under the
 [GNU General Public License v3.0](LICENSE): you can use, study, change and share it, as long as changed versions stay
 open under the same license and keep the credits.
 It has no accounts, analytics or telemetry; [PRIVACY.md](PRIVACY.md) lists every connection it makes, and

@@ -34,9 +34,9 @@ const status: FilterStatus = { ready: false, lists: 0, updated: null, updating: 
 /** Known malware and phishing pages (URLhaus and Phishing Army, as uBlock offers). Used at every level. */
 const SAFETY_LISTS = ['https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-online.txt', 'https://malware-filter.gitlab.io/malware-filter/phishing-filter.txt']
 
-/** Alchemy's own small rules: the "Sign in with Google" pop-up some sites show (#402). It only hides it; sign-in buttons still work. */
-const ALCHEMY_RULES = ['###credential_picker_container', '###credential_picker_iframe', '##iframe[src*="accounts.google.com/gsi/iframe/select"]'].join('\n')
-const ALCHEMY_LIST = `data:text/plain;charset=utf-8,${encodeURIComponent(ALCHEMY_RULES)}`
+/** Athanor's own small rules: the "Sign in with Google" pop-up some sites show (#402). It only hides it; sign-in buttons still work. */
+const ATHANOR_RULES = ['###credential_picker_container', '###credential_picker_iframe', '##iframe[src*="accounts.google.com/gsi/iframe/select"]'].join('\n')
+const ATHANOR_LIST = `data:text/plain;charset=utf-8,${encodeURIComponent(ATHANOR_RULES)}`
 
 /** The level set in Settings. */
 export function globalLevel(): Level {
@@ -62,7 +62,7 @@ function lists(level: Level): string[] {
       : level === 'comfort'
         ? [...adsAndTrackingLists, ...fullLists.filter((u) => /cookie/.test(u) && !adsAndTrackingLists.includes(u)), MINER_LIST]
         : [...fullLists, MINER_LIST]
-  return [...base, ...SAFETY_LISTS, ALCHEMY_LIST]
+  return [...base, ...SAFETY_LISTS, ATHANOR_LIST]
 }
 
 const cachePath = (level: Level): string => join(app.getPath('userData'), `filters-${level}.bin`)

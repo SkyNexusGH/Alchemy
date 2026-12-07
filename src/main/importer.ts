@@ -75,7 +75,7 @@ function firefoxProfile(): string | null {
 
 /** Opens a copy of Firefox's database (it stays locked while Firefox runs). */
 function withFirefoxDb<T>(profile: string, fn: (query: (sql: string) => Record<string, unknown>[]) => T): T {
-  const copy = join(app.getPath('temp'), `alchemy-firefox-${Date.now()}.sqlite`)
+  const copy = join(app.getPath('temp'), `athanor-firefox-${Date.now()}.sqlite`)
   copyFileSync(join(profile, 'places.sqlite'), copy)
   // Recent changes may still be in the write-ahead log beside it.
   if (existsSync(join(profile, 'places.sqlite-wal'))) copyFileSync(join(profile, 'places.sqlite-wal'), `${copy}-wal`)
@@ -249,7 +249,7 @@ const fromChromeTime = (t: number | bigint): number => Number(t) / 1000 - 11_644
 
 function importHistory(profile: string): number {
   // The browser keeps its database open; read a copy so we never touch the original.
-  const copy = join(app.getPath('temp'), `alchemy-import-${Date.now()}.sqlite`)
+  const copy = join(app.getPath('temp'), `athanor-import-${Date.now()}.sqlite`)
   copyFileSync(join(profile, 'History'), copy)
   try {
     const db = new DatabaseSync(copy, { readOnly: true })

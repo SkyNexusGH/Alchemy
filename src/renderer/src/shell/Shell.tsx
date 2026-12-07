@@ -39,7 +39,7 @@ export default function Shell(): React.JSX.Element {
   const sidebar = useSettings((s) => s.settings?.sidebar ?? 'shown')
   const bookmarksPanel = useBookmarksPanel((s) => s.open)
   const askPanel = useAskPanel((s) => s.open)
-  // AI features stay off in Masked Mode and Alchemy Tor.
+  // AI features stay off in Masked Mode and Athanor Tor.
   const askOn = useSettings((s) => s.settings?.lab?.ask === true) && !isPrivate
   // Switched off in the Lab: it's gone, and stays closed if it's switched back on.
   useEffect(() => {
@@ -78,7 +78,7 @@ export default function Shell(): React.JSX.Element {
       <header className="titlebar">
         <button
           className="brand"
-          title="Alchemy menu"
+          title="Athanor menu"
           onClick={(e) => {
             const r = e.currentTarget.getBoundingClientRect()
             api.invoke('menu:app', r.left + 6, r.bottom + 2)
@@ -91,12 +91,12 @@ export default function Shell(): React.JSX.Element {
             className="private-badge"
             title={
               isTor
-                ? 'Alchemy Tor: this window goes through the Tor network, and nothing is saved after you close it'
+                ? 'Athanor Tor: this window goes through the Tor network, and nothing is saved after you close it'
                 : 'Masked Mode: nothing is saved after you close all Masked Mode windows'
             }
           >
             {isTor ? <Onion size={14} /> : <VenetianMask size={14} />}
-            {isTor ? 'Alchemy Tor' : 'Masked Mode'}
+            {isTor ? 'Athanor Tor' : 'Masked Mode'}
           </span>
         )}
         {!vertical && <TabStrip />}

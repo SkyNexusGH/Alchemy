@@ -16,7 +16,7 @@ interface Bottle {
 
 const best = (): number => {
   try {
-    return Number(localStorage.getItem('alchemy-offline-best') ?? 0)
+    return Number(localStorage.getItem('athanor-offline-best') ?? 0)
   } catch {
     return 0
   }
@@ -149,7 +149,7 @@ export function OfflineGame(): React.JSX.Element {
         running = false
         const final = Math.floor(pts)
         try {
-          if (final > best()) localStorage.setItem('alchemy-offline-best', String(final))
+          if (final > best()) localStorage.setItem('athanor-offline-best', String(final))
         } catch {
           /* no storage */
         }
