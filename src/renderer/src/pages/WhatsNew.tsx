@@ -38,6 +38,22 @@ interface Release {
 // Newest first. Each release adds its own entry here.
 const RELEASES: Release[] = [
   {
+    version: '0.2.0',
+    date: 'December 2026',
+    items: [
+      {
+        icon: Sparkle,
+        title: 'Say hello to Athanor',
+        text: 'Your browser has a new name. Everything else stays: your tabs, bookmarks, history, passwords, extensions and settings all came with it.'
+      },
+      {
+        icon: Store,
+        title: 'Athanor Extensions has a new home',
+        text: 'The extension store now lives at athanor.extensions.fivenova.org. Extensions you added keep working and keep updating.'
+      }
+    ]
+  },
+  {
     version: '0.1.21',
     date: 'December 2026',
     items: [
@@ -60,7 +76,7 @@ const RELEASES: Release[] = [
       {
         icon: Store,
         title: 'Meet the makers',
-        text: 'Click a creator’s name on an Alchemy Extensions listing to open their MyHue profile.'
+        text: 'Click a creator’s name on an Athanor Extensions listing to open their MyHue profile.'
       }
     ]
   },
@@ -70,18 +86,18 @@ const RELEASES: Release[] = [
     items: [
       {
         icon: Store,
-        title: 'Alchemy Extensions',
-        text: 'A new store of extensions made by the Alchemy community, each one checked by hand before it’s listed. Browse it from the Extensions page or at alchemy.extensions.fivenova.org, add one in a click, and it keeps itself up to date.'
+        title: 'Athanor Extensions',
+        text: 'A new store of extensions made by the Athanor community, each one checked by hand before it’s listed. Browse it from the Extensions page or at athanor.extensions.fivenova.org, add one in a click, and it keeps itself up to date.'
       },
       {
         icon: Puzzle,
         title: 'A new Extensions page',
-        text: 'See what you have installed and where it came from, browse Alchemy Extensions by category, or head to the Chrome Web Store.'
+        text: 'See what you have installed and where it came from, browse Athanor Extensions by category, or head to the Chrome Web Store.'
       },
       {
         icon: Sparkle,
         title: 'Smoother everyday browsing',
-        text: 'Closing a tab no longer makes the next one jump, the Alchemy menu’s tools row is back, New tab icons stay put when clicked, and address bar suggestions no longer flicker as you type.'
+        text: 'Closing a tab no longer makes the next one jump, the Athanor menu’s tools row is back, New tab icons stay put when clicked, and address bar suggestions no longer flicker as you type.'
       }
     ]
   },
@@ -102,7 +118,7 @@ const RELEASES: Release[] = [
       {
         icon: Key,
         title: 'Passwords, addresses and cards',
-        text: 'Alchemy suggests strong passwords on sign-up forms and only offers to save after a real sign-in. It can also fill your address and payment cards, and you can lock Alchemy with Windows Hello.'
+        text: 'Athanor suggests strong passwords on sign-up forms and only offers to save after a real sign-in. It can also fill your address and payment cards, and you can lock Athanor with Windows Hello.'
       },
       {
         icon: Bookmark,
@@ -132,7 +148,7 @@ const RELEASES: Release[] = [
       {
         icon: Download,
         title: 'Safer downloads',
-        text: 'Files that can run programs are checked by Microsoft Defender when they finish, downloads cut off by closing Alchemy can carry on where they stopped, and closing Alchemy mid-download asks first.'
+        text: 'Files that can run programs are checked by Microsoft Defender when they finish, downloads cut off by closing Athanor can carry on where they stopped, and closing Athanor mid-download asks first.'
       }
     ]
   },
@@ -143,7 +159,7 @@ const RELEASES: Release[] = [
       {
         icon: Key,
         title: 'A built-in password manager',
-        text: 'Alchemy offers to save your logins, fills them after Windows Hello, and warns you if a password has appeared in a known data breach. Passwords are encrypted on your PC, and you can import them from a Chrome, Edge, Brave or Opera CSV.'
+        text: 'Athanor offers to save your logins, fills them after Windows Hello, and warns you if a password has appeared in a known data breach. Passwords are encrypted on your PC, and you can import them from a Chrome, Edge, Brave or Opera CSV.'
       },
       {
         icon: Palette,
@@ -157,23 +173,23 @@ const RELEASES: Release[] = [
       },
       {
         icon: Sparkle,
-        title: 'Alchemy Lab',
+        title: 'Athanor Lab',
         text: 'A new home for experiments. Ask the page, Instant answers and Voice search all run on your PC. They start switched off and stay out of sight until you turn them on in the Lab, so if you used the microphone in the address bar, that’s where it’s gone.'
       },
       {
         icon: Search,
         title: 'Find more, faster',
-        text: 'Ctrl+K now searches the words inside your open tabs and reaches far more of Alchemy, and Search everywhere runs one search in several engines side by side.'
+        text: 'Ctrl+K now searches the words inside your open tabs and reaches far more of Athanor, and Search everywhere runs one search in several engines side by side.'
       },
       {
         icon: Keyboard,
         title: 'Nothing hidden',
-        text: 'Settings has a new Shortcuts & tips page, you can choose the language pages translate into, delete downloaded AI models from the Lab, open Alchemy Tor from the Alchemy menu, and play the potion game whenever you like.'
+        text: 'Settings has a new Shortcuts & tips page, you can choose the language pages translate into, delete downloaded AI models from the Lab, open Athanor Tor from the Athanor menu, and play the potion game whenever you like.'
       },
       {
         icon: Gauge,
         title: 'Battery saver and fixes',
-        text: 'On battery, background tabs sleep sooner and Alchemy’s animations stop. Closing one of three split panes now keeps the other two, and the command palette follows the window when you resize it.'
+        text: 'On battery, background tabs sleep sooner and Athanor’s animations stop. Closing one of three split panes now keeps the other two, and the command palette follows the window when you resize it.'
       }
     ]
   },
@@ -231,7 +247,7 @@ const RELEASES: Release[] = [
       {
         icon: Sparkle,
         title: 'Meet the Aegis blocker',
-        text: 'Alchemy’s ad blocker has a new name. Turn on “Count ads and trackers separately” in Settings → Aegis blocker to see the two as separate numbers.'
+        text: 'Athanor’s ad blocker has a new name. Turn on “Count ads and trackers separately” in Settings → Aegis blocker to see the two as separate numbers.'
       },
       {
         icon: AppWindow,
@@ -241,7 +257,7 @@ const RELEASES: Release[] = [
       {
         icon: Gauge,
         title: 'Click again to close',
-        text: 'The shield, downloads and Alchemy menu now close when you click their button a second time. The Alchemy menu is also simpler.'
+        text: 'The shield, downloads and Athanor menu now close when you click their button a second time. The Athanor menu is also simpler.'
       }
     ]
   },
@@ -262,7 +278,7 @@ const RELEASES: Release[] = [
       {
         icon: Keyboard,
         title: 'Polished menus',
-        text: 'Ctrl+K dims the page and shows shortcuts as keys, the Alchemy menu has tidy icon buttons, and Alchemy Tor has its own onion icon.'
+        text: 'Ctrl+K dims the page and shows shortcuts as keys, the Athanor menu has tidy icon buttons, and Athanor Tor has its own onion icon.'
       },
       {
         icon: Palette,
@@ -283,7 +299,7 @@ const RELEASES: Release[] = [
       {
         icon: Sparkle,
         title: 'Updates arrive sooner',
-        text: 'Alchemy checks for updates every hour, and again when you come back to it, so new versions show up within minutes instead of hours.'
+        text: 'Athanor checks for updates every hour, and again when you come back to it, so new versions show up within minutes instead of hours.'
       }
     ]
   },
@@ -304,13 +320,13 @@ const RELEASES: Release[] = [
     items: [
       {
         icon: Moon,
-        title: 'Alchemy Tor',
+        title: 'Athanor Tor',
         text: 'A Masked Mode window that goes through the Tor network, so sites can’t see your real IP address. Open one from Settings → Privacy, Ctrl+K, or by right-clicking a link. Free, built in, no account.'
       },
       {
         icon: Gauge,
         title: 'Works where Tor is blocked',
-        text: 'If your network blocks Tor, Alchemy connects through Snowflake bridges by itself.'
+        text: 'If your network blocks Tor, Athanor connects through Snowflake bridges by itself.'
       }
     ]
   },
@@ -347,7 +363,7 @@ const RELEASES: Release[] = [
       {
         icon: Code,
         title: 'Now GPL-3.0',
-        text: 'Alchemy is free software under the GNU GPL v3: free to use, study, change and share, as long as changed versions stay open. Created by SkyNexusHD (SNHD) and FiveNova.'
+        text: 'Athanor is free software under the GNU GPL v3: free to use, study, change and share, as long as changed versions stay open. Created by SkyNexusHD (SNHD) and FiveNova.'
       },
       {
         icon: Layers,
@@ -362,7 +378,7 @@ const RELEASES: Release[] = [
     items: [
       {
         icon: Sparkle,
-        title: 'Ovyra is now Alchemy',
+        title: 'A new name and logo',
         text: 'A new name and a new logo. The icon in the browser takes on your accent color. Your settings, tabs and logins all came along.'
       },
       {
@@ -409,7 +425,7 @@ const RELEASES: Release[] = [
       {
         icon: Gauge,
         title: 'Network limiter',
-        text: 'Cap Alchemy’s bandwidth in Settings → Performance, so games and calls keep their share.'
+        text: 'Cap Athanor’s bandwidth in Settings → Performance, so games and calls keep their share.'
       },
       {
         icon: Palette,
@@ -425,12 +441,12 @@ const RELEASES: Release[] = [
       {
         icon: AppWindow,
         title: 'Videos that float over games',
-        text: 'Pop out now opens Alchemy’s own floating player, which stays on top of borderless fullscreen games. Switch away from a playing tab and its video pops out by itself.'
+        text: 'Pop out now opens Athanor’s own floating player, which stays on top of borderless fullscreen games. Switch away from a playing tab and its video pops out by itself.'
       },
       {
         icon: Volume2,
         title: 'Volume boost and video screenshots',
-        text: 'The video toolbar can make quiet videos up to 3× louder, and save the current frame to Pictures → Alchemy (it’s copied too).'
+        text: 'The video toolbar can make quiet videos up to 3× louder, and save the current frame to Pictures → Athanor (it’s copied too).'
       },
       {
         icon: Search,
@@ -450,7 +466,7 @@ const RELEASES: Release[] = [
       {
         icon: Pipette,
         title: 'Color picker',
-        text: 'Pick any color on a page from the Alchemy menu or the command palette (Ctrl+K). Its hex code is copied.'
+        text: 'Pick any color on a page from the Athanor menu or the command palette (Ctrl+K). Its hex code is copied.'
       },
       {
         icon: Moon,
@@ -465,7 +481,7 @@ const RELEASES: Release[] = [
       {
         icon: Keyboard,
         title: 'Default browser',
-        text: 'Alchemy now shows up in Windows’ Default apps, so links from other apps can open here.'
+        text: 'Athanor now shows up in Windows’ Default apps, so links from other apps can open here.'
       }
     ]
   },
@@ -474,9 +490,9 @@ const RELEASES: Release[] = [
     date: 'November 2026',
     items: [
       { icon: Sparkle, title: 'Video tools', text: 'Pop out, playback speed and Enhance on every video.' },
-      { icon: Layers, title: 'The Alchemy menu', text: 'Click the logo for workspaces, extensions, color modes and zoom in one place.' },
-      { icon: Moon, title: 'Four color modes', text: 'Light, Alchemy (navy), true-black Dark, and System.' },
-      { icon: Gauge, title: 'Heavy Mode and a RAM limit', text: 'Let Alchemy use more of your computer, or keep it under a memory budget.' }
+      { icon: Layers, title: 'The Athanor menu', text: 'Click the logo for workspaces, extensions, color modes and zoom in one place.' },
+      { icon: Moon, title: 'Four color modes', text: 'Light, Athanor (navy), true-black Dark, and System.' },
+      { icon: Gauge, title: 'Heavy Mode and a RAM limit', text: 'Let Athanor use more of your computer, or keep it under a memory budget.' }
     ]
   }
 ]
@@ -489,7 +505,7 @@ export default function WhatsNew(): React.JSX.Element {
       <header className="wn-head">
         <BrandLogo size={64} />
         <div>
-          <h1>What’s new in Alchemy</h1>
+          <h1>What’s new in Athanor</h1>
           <p>{version ? `You’re on version ${version}.` : ''}</p>
         </div>
       </header>

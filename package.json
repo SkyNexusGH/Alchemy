@@ -1,7 +1,7 @@
 {
-  "name": "alchemy",
-  "productName": "Alchemy",
-  "version": "0.1.21",
+  "name": "athanor",
+  "productName": "Athanor",
+  "version": "0.2.0",
   "description": "A fast, private, colorful browser.",
   "author": "SkyNexusHD (SNHD) and FiveNova",
   "homepage": "https://github.com/SkyNexusGH/Alchemy",
@@ -21,7 +21,7 @@
   },
   "build": {
     "appId": "com.ovyra.browser",
-    "productName": "Alchemy",
+    "productName": "Athanor",
     "copyright": "Copyright © 2026 SkyNexusHD (SNHD) and FiveNova",
     "directories": {
       "output": "dist",
@@ -48,8 +48,8 @@
       "oneClick": true,
       "perMachine": false,
       "differentialPackage": true,
-      "artifactName": "Alchemy-Setup-${version}.${ext}",
-      "shortcutName": "Alchemy",
+      "artifactName": "Athanor-Setup-${version}.${ext}",
+      "shortcutName": "Athanor",
       "deleteAppDataOnUninstall": false,
       "include": "resources/installer.nsh"
     },
