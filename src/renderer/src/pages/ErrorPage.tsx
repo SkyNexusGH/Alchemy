@@ -1,7 +1,6 @@
 import './pages.css'
-import { CloudOff, RotateCw, ShieldAlert, Unplug, Frown } from '../lib/icons'
+import { Wifi, CloudOff, RotateCw, ShieldAlert, Unplug, Frown } from '../lib/icons'
 import { hostOf } from '@shared/url'
-import { useEffect } from 'react'
 import { api } from '../lib/api'
 import { ErrorArt, type ErrorArtKind } from './ErrorArt'
 import { OfflineGame } from './OfflineGame'
@@ -29,7 +28,7 @@ function describe(): { icon: typeof CloudOff; title: string; text: string; art: 
   if (code === 'crashed')
     return { art: 'crashed', icon: Frown, title: 'This page crashed', text: 'Something went wrong while showing this page. Reloading usually fixes it.' }
   if (n === -106)
-    return { art: 'offline', icon: Unplug, title: "You're offline", text: 'Check your internet connection, then try again.' }
+    return { art: 'offline', icon: Unplug, title: "You're offline", text: 'Check your internet connection. This page loads again by itself once you’re back.' }
   if (n === -105 || n === -137)
     return { art: 'missing', icon: CloudOff, title: "This site can't be reached", text: `${host}'s address couldn't be found. Check the spelling, or the site may be down.` }
   if (n <= -200 && n > -300)
@@ -68,13 +67,8 @@ function Failure(): React.JSX.Element {
   const { title, text, art } = describe()
   const secure = (Number(code) <= -200 && Number(code) > -300) || code === 'danger'
   const offline = Number(code) === -106
-  // Back online: try the page again by itself.
-  useEffect(() => {
-    if (!offline) return
-    const retry = (): void => void api.invoke('page:navigate', url)
-    window.addEventListener('online', retry)
-    return () => window.removeEventListener('online', retry)
-  }, [offline])
+  // The connection rather than the page: Athanor tries these again by itself (main/connection.ts).
+  const network = !secure && /^-\d{1,3}$/.test(code) && code !== '-310'
   return (
     <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 32 }}>
       <div style={{ maxWidth: 520 }}>
@@ -87,6 +81,11 @@ function Failure(): React.JSX.Element {
         {!secure && (
           <button className="btn primary" onClick={() => api.invoke('page:navigate', url)}>
             <RotateCw size={15} /> Try again
+          </button>
+        )}
+        {network && (
+          <button className="btn ghost" style={{ marginLeft: 8 }} onClick={() => api.invoke('internal:open', 'connection')}>
+            <Wifi size={15} /> Check my connection
           </button>
         )}
         {secure && (

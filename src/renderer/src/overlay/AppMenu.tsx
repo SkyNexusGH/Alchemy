@@ -16,6 +16,7 @@ import {
   Settings as Gear,
   TextSearch,
   VenetianMask,
+  Wifi,
   WorkspaceIcon,
   type Icon
 } from '../lib/icons'
@@ -129,6 +130,9 @@ export function AppMenu(): React.JSX.Element {
       <div className="am-foot">
         <button onClick={() => run('new-tor')} title="New Athanor Tor window (hides your IP)" aria-label="New Athanor Tor window">
           <Onion size={16} />
+        </button>
+        <button onClick={() => run('connection')} title="Connection and speed test" aria-label="Connection and speed test">
+          <Wifi size={16} />
         </button>
         <button onClick={() => run('find')} title="Find in page (Ctrl+F)" aria-label="Find in page">
           <TextSearch size={16} />

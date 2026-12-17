@@ -8,6 +8,7 @@ import { NEW_TAB_URL, type Security, type TabState, type TabAudio } from '@share
 import { isBookmarked } from './bookmarks'
 import * as history from './history'
 import { trackTab } from './extensions'
+import { dataSaverActive, warmLink } from './datasaver'
 import { httpsFallback, navigationCommitted } from './privacy/network'
 import { shieldsEnabled } from './privacy/shields'
 import { isInternalUrl } from './protocol'
@@ -90,6 +91,7 @@ export class Tab {
   private pendingContents: WebContents | null = null
   /** The URL that failed to load while the error page is showing. */
   private failedUrl: string | null = null
+  private warmTimer: NodeJS.Timeout | null = null
   private closingOnPurpose = false
 
   constructor(
@@ -142,7 +144,7 @@ export class Tab {
             // Heavy Mode: background tabs run at full speed.
             backgroundThrottling: !getSettings().performance.heavy,
             // #404 Videos wait for a click on the page before they play.
-            autoplayPolicy: getSettings().blockAutoplay ? 'document-user-activation-required' : 'no-user-gesture-required'
+            autoplayPolicy: getSettings().blockAutoplay || dataSaverActive() ? 'document-user-activation-required' : 'no-user-gesture-required'
           }
         })
     view.setBorderRadius(0)
@@ -354,6 +356,13 @@ export class Tab {
     }
   }
 
+  /** The page that couldn't load, while its error is showing. */
+  get failure(): { url: string; code: string } | null {
+    if (!this.url.startsWith(ERROR_PAGE)) return null
+    const q = new URL(this.url).searchParams
+    return q.get('u') ? { url: q.get('u')!, code: q.get('c') ?? '' } : null
+  }
+
   private showError(url: string, code: number | string, description: string): void {
     this.failedUrl = url
     const qs = new URLSearchParams({ u: url, c: String(code), d: description })
@@ -429,6 +438,13 @@ export class Tab {
       record?.addVisit(url, wc.getTitle(), this.favicon)
       changed()
     })
+    // Resting on a link opens the connection to its site, so a click gets there sooner.
+    // Never in Masked Mode or Tor windows.
+    if (!this.host.incognito)
+      wc.on('update-target-url', (_e, url) => {
+        if (this.warmTimer) clearTimeout(this.warmTimer)
+        this.warmTimer = url ? setTimeout(() => !wc.isDestroyed() && warmLink(wc.session, url, this.url), 80) : null
+      })
     wc.on('did-change-theme-color', (_e, color) => {
       this.themeColor = color
       this.host.tabChanged(this)

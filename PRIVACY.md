@@ -31,6 +31,12 @@ Apart from the websites you visit, Athanor only ever connects to:
 | Your search engine's suggestion service | Search suggestions while you type in the address bar | What you type, **only** with suggestions on (Settings → New Tab & Search), from a separate session without your cookies |
 | The sites in your sidebar | Fetch their icons once, so the sidebar looks right | A request for `/favicon.ico`, without cookies |
 | The Chrome Web Store | Only when you install or update an extension | The extension's ID |
+| The address lookup (DNS) service you choose | Only if you pick Cloudflare, Google, Quad9 or your own (Settings → Connection). Otherwise your network's is used | The names of the sites you open, encrypted |
+| The site of a link you point at | So it opens sooner. Turn it off with Get links ready (Settings → Connection). Never in Masked Mode or Tor | Opens a connection, but requests nothing and sends no cookies |
+| Cloudflare (`1.1.1.1`, or Google's `8.8.8.8` if that's blocked) | Measuring response time, while the Connection page is open or you press Fix it | An empty connection |
+| `speed.cloudflare.com` | Only when you start a speed test | Meaningless test data, without cookies |
+| Cloudflare, Google and Quad9's lookup services | Only when you press Compare on the Connection page | Lookups of `example.com`, without cookies |
+| `www.msftconnecttest.com` (Windows' own connection test) and a lookup of `example.com` | Only when you press Fix it | A normal request, without cookies |
 | The Tor network | Only while an Athanor Tor window is open | Tor's own encrypted traffic. If Tor can't connect, Athanor uses Snowflake bridges, which reach Tor through volunteer proxies and a CDN |
 
 There is no crash reporting, usage tracking, "phone home", experiment system, or advertising ID. Athanor is built on

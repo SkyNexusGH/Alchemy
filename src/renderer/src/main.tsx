@@ -21,6 +21,7 @@ const pages: Record<string, LazyExoticComponent<ComponentType>> = {
   extensions: lazy(() => import('./pages/Extensions')),
   welcome: lazy(() => import('./pages/Welcome')),
   whatsnew: lazy(() => import('./pages/WhatsNew')),
+  connection: lazy(() => import('./pages/Connection')),
   tor: lazy(() => import('./pages/Tor')),
   error: lazy(() => import('./pages/ErrorPage'))
 }

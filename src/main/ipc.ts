@@ -1,4 +1,4 @@
-import { app, clipboard, ClipboardItem, dialog, ipcMain, nativeImage, session, type WebContents } from 'electron'
+import { app, clipboard, ClipboardItem, dialog, ipcMain, nativeImage, session, shell as electronShell, type WebContents } from 'electron'
 import { randomUUID } from 'node:crypto'
 import { totalmem } from 'node:os'
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -32,6 +32,8 @@ import { getSettings, onSettingsChanged, updateSettings } from './settings'
 import { newTorIdentity, retryTor, torStatus } from './tor'
 import { baseLang, restorePage, translatePage } from './translate'
 import { batterySaverActive } from './battery'
+import { connectionInfo, connectionPing, fixConnection, speedTest, stopSpeedTest, testDns } from './connection'
+import { dataSaverActive } from './datasaver'
 import { listAutofill, removeAutofill, saveAddress, saveCard } from './autofill'
 import { addPassword, checkAllBreaches, copyPassword, generatePassword, importPasswordsCsv, listPasswords, loadPasswords, neverSaveFor, passwordsEncrypted, removeAllPasswords, removePassword, revealPassword, savePending, updatePassword } from './passwords'
 import { aiDocs, searchTabs, webSnippets } from './pagetext'
@@ -381,6 +383,7 @@ export function registerIpc(): void {
   // Warming up speed dial sites: connections (DNS, TCP, TLS) are opened ahead of the click,
   // with a second one on hover for the page's styles and scripts.
   handle('speeddial:warm', (_c, urls: string[], hover?: boolean) => {
+    if (dataSaverActive()) return
     const dial = new Set(getSettings().speedDial.map((d) => d.url))
     for (const url of urls.filter((u) => dial.has(u)).slice(0, 12)) {
       session.defaultSession.preconnect({ url, numSockets: hover ? 2 : 1 })
@@ -621,6 +624,17 @@ export function registerIpc(): void {
   handle('permissions:list', () => listPermissionDecisions())
   handle('permissions:set', (_c, origin: string, permission: string, allowed: boolean | null) => setPermissionDecision(origin, permission, allowed))
   handle('battery:state', () => batterySaverActive())
+  // ---- the Connection page ----
+  handle('datasaver:state', () => dataSaverActive())
+  handle('connection:info', () => connectionInfo())
+  handle('connection:ping', () => connectionPing())
+  handle('connection:dns', () => testDns())
+  handle('connection:speedtest', () => speedTest())
+  handle('connection:stop', () => stopSpeedTest())
+  handle('connection:fix', () => fixConnection())
+  handle('connection:wifi', () => electronShell.openExternal('ms-settings:network-wifi'))
+  // Sign-in networks only step in on plain http pages.
+  handle('connection:signin', ({ bw }) => void bw?.newTab('http://www.msftconnecttest.com/redirect'))
   // Choosing bridges (or not) on the connection screen is remembered for next time.
   handle('tor:retry', (_c, bridges?: boolean) => {
     if (typeof bridges === 'boolean') updateSettings({ torBridges: bridges })
@@ -838,6 +852,7 @@ export function registerIpc(): void {
       history: () => bw.openInternal('history'),
       bookmarks: () => bw.openInternal('bookmarks'),
       downloads: () => bw.openInternal('downloads'),
+      connection: () => bw.openInternal('connection'),
       settings: () => bw.openInternal('settings', arg),
       translate: () => bw.active && void translateTab(bw, bw.active),
       'mute-tab': () => bw.active?.setMuted(!bw.active.muted),

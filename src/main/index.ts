@@ -7,6 +7,7 @@ import { initPanels } from './panels'
 import { initFilters } from './privacy/engine'
 import { onClipboardBlocked, onRequestBlocked, registerPrivacyIpc } from './privacy/network'
 import { batterySaverActive, initBatterySaver } from './battery'
+import { initConnection } from './connection'
 import { initSiteMods } from './sitemods'
 import { registerPasswordIpc } from './passwords'
 import { registerAutofillIpc } from './autofill'
@@ -72,8 +73,8 @@ if (!app.requestSingleInstanceLock()) {
     // In 'system' mode Windows can switch between light and dark at any time.
     nativeTheme.on('updated', repaintWindowChrome)
     Menu.setApplicationMenu(null)
-    // DNS over HTTPS whenever the system's DNS provider supports it.
-    app.configureHostResolver({ secureDnsMode: 'automatic' })
+    // Address lookups, data saver, and picking up again after the connection drops.
+    initConnection()
     // WebRTC (video calls) may only use the public network route, so sites can't read
     // the computer's local IP addresses, like Brave's default.
     // #443 With "Stop WebRTC leaking your IP" (always in Masked Mode and Tor), calls may only use

@@ -402,6 +402,8 @@ export const CloudOff = icon(
     <path d="M4 4l16 16" />
   </>
 )
+export const Wifi = icon(<path d="M2.5 9.5a14 14 0 0 1 19 0M5.8 13a9 9 0 0 1 12.4 0M9 16.4a4.4 4.4 0 0 1 6 0M12 19.8h.01" />)
+
 export const Unplug = icon(
   <>
     <path d="M14.5 9.5L17 7M9.5 14.5L7 17M4 20l3-3M20 4l-3 3" />

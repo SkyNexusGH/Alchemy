@@ -25,9 +25,9 @@ export default function NewTab(): React.JSX.Element {
   useEffect(() => {
     if (folder) void api.invoke<string | null>('appearance:nextWallpaper').then(setFolderPic)
   }, [folder])
-  // #176 Video backgrounds rest while saving battery.
+  // #176 Video backgrounds rest while saving battery or data.
   const [saving, setSaving] = useState(false)
-  useEffect(() => void api.invoke<boolean>('battery:state').then(setSaving), [])
+  useEffect(() => void Promise.all([api.invoke<boolean>('battery:state'), api.invoke<boolean>('datasaver:state')]).then(([a, b]) => setSaving(a || b)), [])
 
   useEffect(() => {
     if (isPrivate) document.title = isTor ? 'Athanor Tor' : 'Masked Mode'

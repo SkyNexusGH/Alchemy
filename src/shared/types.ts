@@ -445,8 +445,57 @@ export interface Settings {
   /** The version whose What's new page was last shown. */
   lastSeenVersion?: string
   performance: Performance
+  /** Who looks up site addresses (DNS). Auto: your network, encrypted when it can be. */
+  dns?: { provider: 'auto' | DnsProvider | 'custom'; url?: string }
+  /** Load less. Auto: while Windows marks the connection as metered. */
+  dataSaver?: 'auto' | 'on' | 'off'
+  /** Open the connection to a link's site while you point at it. */
+  warmLinks?: boolean
   /** Bumped when saved settings need a one-time migration. */
   version?: number
+}
+
+export type DnsProvider = 'cloudflare' | 'google' | 'quad9'
+
+/** Encrypted (DNS over HTTPS) lookup services to choose from. */
+export const DNS_PROVIDERS: { id: DnsProvider; label: string; url: string }[] = [
+  { id: 'cloudflare', label: 'Cloudflare', url: 'https://cloudflare-dns.com/dns-query' },
+  { id: 'google', label: 'Google', url: 'https://dns.google/dns-query' },
+  { id: 'quad9', label: 'Quad9', url: 'https://dns.quad9.net/dns-query' }
+]
+
+export interface NetworkInfo {
+  kind: 'wifi' | 'mobile' | 'cable' | 'other' | 'none'
+  name?: string
+  /** Windows' signal bars, 0 to 5. */
+  bars?: number | null
+  /** Wi-Fi signal in percent. */
+  signal?: number
+  band?: string
+  /** The speed of the link to the router, not of the internet. */
+  linkMbps?: number
+  metered?: boolean
+}
+
+export interface ConnectionLive {
+  online: boolean
+  network: NetworkInfo | null
+  saver: boolean
+}
+
+export interface DnsTiming {
+  id: 'auto' | DnsProvider
+  ms: number | null
+}
+
+export type SpeedResult = { ok: true; down: number; up: number; ping: number | null; usedMB: number } | { ok: false; error: string }
+
+export interface ConnectionCheck {
+  /** ok is null when a step couldn't tell, without that being a problem. */
+  steps: { id: string; label: string; ok: boolean | null; detail: string }[]
+  ok: boolean
+  verdict: string
+  action?: 'wifi' | 'signin' | 'dns'
 }
 
 export interface Performance {
@@ -1029,7 +1078,7 @@ export function engineSearchUrl(engine: EngineInfo, query: string): string {
   return engine.search.replace('%s', encodeURIComponent(query))
 }
 
-export const INTERNAL_PAGES = ['newtab', 'history', 'bookmarks', 'downloads', 'settings', 'extensions', 'welcome', 'error', 'whatsnew', 'tor'] as const
+export const INTERNAL_PAGES = ['newtab', 'history', 'bookmarks', 'downloads', 'settings', 'extensions', 'welcome', 'error', 'whatsnew', 'tor', 'connection'] as const
 export type InternalPage = (typeof INTERNAL_PAGES)[number]
 
 export const NEW_TAB_URL = 'athanor://newtab/'

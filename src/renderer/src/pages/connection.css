@@ -1,0 +1,164 @@
+.conn-sub {
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+.conn-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.conn-fact {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+}
+.conn-fact span,
+.conn-speeds span {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+.conn-fact b {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.conn-fact small,
+.conn-speeds small {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.conn-card {
+  margin-bottom: 12px;
+  padding: 18px;
+}
+.conn-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.conn-head > svg {
+  flex-shrink: 0;
+  color: var(--accent-fg);
+}
+.conn-head > div {
+  flex: 1;
+  min-width: 0;
+}
+.conn-head .btn {
+  flex-shrink: 0;
+}
+.conn-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+.conn-head p {
+  margin: 3px 0 0;
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.conn-speeds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.conn-speeds > div {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 16px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.conn-speeds > div.on {
+  border-color: var(--accent);
+}
+.conn-speeds b {
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.conn-steps {
+  display: grid;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.conn-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.conn-steps b {
+  min-width: 190px;
+  font-weight: 550;
+}
+.conn-steps span {
+  flex: 1;
+  color: var(--text-2);
+}
+.conn-steps em {
+  color: var(--text-3);
+  font-size: 12px;
+  font-style: normal;
+}
+.conn-steps svg {
+  flex-shrink: 0;
+  color: var(--text-3);
+}
+.conn-steps .ok svg {
+  color: #34b27b;
+}
+.conn-steps .bad svg {
+  color: var(--danger);
+}
+
+.conn-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.conn-verdict span {
+  color: var(--text-3);
+}
+.conn-verdict.bad {
+  color: var(--danger);
+}
+.conn-note {
+  display: flex;
+  gap: 8px;
+  margin: 14px 2px 0;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.conn-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 620px) {
+  .conn-steps b {
+    min-width: 0;
+  }
+  .conn-head {
+    flex-wrap: wrap;
+  }
+}

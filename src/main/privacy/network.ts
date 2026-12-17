@@ -3,6 +3,7 @@ import { ipcMain, webContents, type Session } from 'electron'
 import { randomBytes } from 'node:crypto'
 import { join } from 'node:path'
 import { getHostname, parse } from 'tldts-experimental'
+import { dataSaverActive } from '../datasaver'
 import { fixGoogleSignInHeaders } from '../googleSignIn'
 import { getSettings } from '../settings'
 import { getBlocker, isDangerous, isTracker, levelFor } from './engine'
@@ -183,6 +184,12 @@ function onBeforeSendHeaders(
   const headers = details.requestHeaders
   const top = details.resourceType === 'mainFrame' ? details.url : topUrl(details.webContentsId)
   fixGoogleSignInHeaders(headers, details.url, top)
+  // Data saver: pages fetched just in case are skipped, and sites are asked for lighter ones.
+  // Not in Masked Mode or Tor, where everyone should look the same.
+  if (dataSaverActive() && !isMaskedSession(details.webContents?.session)) {
+    if (Object.entries(headers).some(([k, v]) => /^(sec-)?purpose$/i.test(k) && /prefetch/.test(v))) return callback({ cancel: true })
+    headers['Save-Data'] = 'on'
+  }
   if (top && !siteProtected(top)) return callback({ requestHeaders: headers })
 
   if (settings.sendGpc) headers['Sec-GPC'] = '1'

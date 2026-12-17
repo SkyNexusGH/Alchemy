@@ -33,6 +33,7 @@ import {
   VolumeX,
   VenetianMask,
   X,
+  Wifi,
   ZoomIn,
   ZoomOut,
   WorkspaceIcon
@@ -84,6 +85,7 @@ const COMMANDS: Omit<Item, 'group' | 'key'>[] = [
   { title: 'History', cmd: 'history', shortcut: 'Ctrl+H', icon: <Clock size={16} /> },
   { title: 'Bookmarks', cmd: 'bookmarks', shortcut: 'Ctrl+Shift+O', icon: <Bookmark size={16} /> },
   { title: 'Downloads', cmd: 'downloads', shortcut: 'Ctrl+J', icon: <Download size={16} /> },
+  { title: 'Connection and speed test', cmd: 'connection', keywords: 'wifi wi-fi internet network slow fix offline dns ping', icon: <Wifi size={16} /> },
   { title: 'Show / hide bookmarks bar', cmd: 'bookmarks-bar', shortcut: 'Ctrl+Shift+B', icon: <PanelTop size={16} /> },
   { title: 'Settings', cmd: 'settings', keywords: 'preferences options', icon: <Settings size={16} /> },
   { title: 'Extensions', cmd: 'extensions', keywords: 'add-ons plugins', icon: <Puzzle size={16} /> },

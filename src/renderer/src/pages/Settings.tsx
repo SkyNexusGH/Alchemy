@@ -18,7 +18,8 @@ import {
   type SiteRestyle,
   type UserScript,
   ELIXIRS,
-  type Elixir
+  type Elixir,
+  DNS_PROVIDERS
 } from '@shared/types'
 import { SavedTiles, TopCompanies, TopSites, WeekChart } from './AegisStats'
 import { api } from '../lib/api'
@@ -53,6 +54,7 @@ import {
   Upload,
   WorkspaceIcon,
   X,
+  Wifi,
   type Icon
 } from '../lib/icons'
 import { AccentPicker, WorkspaceIconPicker } from '../lib/pickers'
@@ -65,7 +67,7 @@ import { ClearDataDialog } from './ClearDataDialog'
 document.title = 'Settings'
 setPageIcon('<polygon points="15.7,4.2 19.8,8.3 19.8,15.7 15.7,19.8 8.3,19.8 4.2,15.7 4.2,8.3 8.3,4.2"/><path d="M12 8.5l3.5 3.5-3.5 3.5L8.5 12z"/>')
 
-type CategoryId = 'appearance' | 'newtab' | 'workspaces' | 'magic' | 'passwords' | 'lab' | 'performance' | 'privacy' | 'adblock' | 'tabs' | 'downloads' | 'startup' | 'shortcuts' | 'about'
+type CategoryId = 'appearance' | 'newtab' | 'workspaces' | 'magic' | 'passwords' | 'lab' | 'performance' | 'connection' | 'privacy' | 'adblock' | 'tabs' | 'downloads' | 'startup' | 'shortcuts' | 'about'
 
 const CATEGORIES: { id: CategoryId; label: string; icon: Icon }[] = [
   { id: 'startup', label: 'General', icon: Rocket },
@@ -78,6 +80,7 @@ const CATEGORIES: { id: CategoryId; label: string; icon: Icon }[] = [
   { id: 'passwords', label: 'Passwords', icon: Key },
   { id: 'tabs', label: 'Tabs & sidebar', icon: Sidebar },
   { id: 'performance', label: 'Performance', icon: Gauge },
+  { id: 'connection', label: 'Connection', icon: Wifi },
   { id: 'downloads', label: 'Downloads', icon: Download },
   { id: 'lab', label: 'Athanor Lab', icon: Sparkle },
   { id: 'shortcuts', label: 'Help & shortcuts', icon: Keyboard },
@@ -1130,6 +1133,21 @@ function SettingRow({ row }: { row: Row }): React.JSX.Element {
         {row.hint && <div className="set-hint">{row.hint}</div>}
       </div>
       <div className="set-control">{row.control}</div>
+    </div>
+  )
+}
+
+function DnsAddress({ value, onSave }: { value: string; onSave: (url: string) => void }): React.JSX.Element {
+  const [text, setText] = useState(value)
+  const url = text.trim()
+  const ok = !url || /^https:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/.test(url)
+  const save = (): void => {
+    if (ok && url !== value) onSave(url)
+  }
+  return (
+    <div>
+      <input className="field" style={{ width: '100%' }} spellCheck={false} placeholder="https://dns.example.com/dns-query" aria-label="DNS over HTTPS address" value={text} onChange={(e) => setText(e.target.value)} onBlur={save} onKeyDown={(e) => e.key === 'Enter' && save()} />
+      {!ok && <div className="set-hint">That needs to be a full address starting with https://</div>}
     </div>
   )
 }
@@ -2362,6 +2380,81 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
 
     {
       category: 'performance',
+      label: 'Keep these sites awake',
+      hint: 'Their tabs never go to sleep. You can also right-click a tab and choose Keep awake.',
+      keywords: 'never sleep always awake exceptions music',
+      wide: true,
+      control: <AwakeSites sites={perf.awakeSites} onChange={(awakeSites) => setPerf({ awakeSites })} />
+    },
+    // ---- connection ----
+    {
+      category: 'connection',
+      label: 'Check my connection',
+      hint: 'Wi-Fi signal, response times, a speed test, and help when something isn’t working.',
+      keywords: 'wifi wi-fi internet speed test ping slow fix network offline',
+      control: (
+        <button className="btn" onClick={() => api.invoke('internal:open', 'connection')}>
+          <Wifi size={15} /> Open
+        </button>
+      )
+    },
+    {
+      category: 'connection',
+      label: 'Address lookups (DNS)',
+      hint: 'Who turns names like example.com into addresses. Whoever you pick can see which sites you look up. If it can’t be reached, your network’s own is used.',
+      keywords: 'dns doh secure cloudflare google quad9 1.1.1.1 8.8.8.8 resolver faster',
+      control: (
+        <Select
+          value={s.dns?.provider ?? 'auto'}
+          width={190}
+          label="Address lookups"
+          onChange={(provider) => set({ dns: { ...s.dns, provider } })}
+          options={[
+            { value: 'auto', label: 'Automatic', hint: 'Your network’s own' },
+            ...DNS_PROVIDERS.map((p) => ({ value: p.id, label: p.label })),
+            { value: 'custom', label: 'My own' }
+          ]}
+        />
+      )
+    },
+    ...(s.dns?.provider === 'custom'
+      ? [
+          {
+            category: 'connection' as const,
+            label: 'My lookup service',
+            hint: 'Its DNS over HTTPS address, starting with https://. Until it’s filled in, Automatic is used.',
+            keywords: 'dns doh custom nextdns adguard',
+            wide: true,
+            control: <DnsAddress value={s.dns.url ?? ''} onSave={(url) => set({ dns: { provider: 'custom', url } })} />
+          }
+        ]
+      : []),
+    {
+      category: 'connection',
+      label: 'Data saver',
+      hint: 'Asks sites for lighter pages, stops loading things ahead of time, and videos in newly opened tabs wait for a click. Auto turns on when Windows marks your connection as metered.',
+      keywords: 'data saver metered limited mobile hotspot slow lite autoplay',
+      control: (
+        <Segmented
+          value={s.dataSaver ?? 'auto'}
+          options={[
+            { value: 'auto', label: 'Auto' },
+            { value: 'on', label: 'On' },
+            { value: 'off', label: 'Off' }
+          ]}
+          onChange={(dataSaver) => set({ dataSaver })}
+        />
+      )
+    },
+    {
+      category: 'connection',
+      label: 'Get links ready',
+      hint: 'Connects to a link’s site while you point at it, so it opens sooner. That site can tell someone connected, even if you don’t click. Never in Masked Mode or Tor, and not while Data saver is on.',
+      keywords: 'preconnect preload faster links hover speed',
+      control: <Switch on={s.warmLinks !== false} onChange={(warmLinks) => set({ warmLinks })} />
+    },
+    {
+      category: 'connection',
       label: 'Network limiter',
       hint: 'Caps how fast Athanor downloads and uploads, so games, calls and other apps keep their share of your connection.',
       keywords: 'bandwidth internet speed limit throttle download upload gaming',
@@ -2381,14 +2474,6 @@ function useSettingRows(s: S | null, onClear: () => void): Row[] {
           ]}
         />
       )
-    },
-    {
-      category: 'performance',
-      label: 'Keep these sites awake',
-      hint: 'Their tabs never go to sleep. You can also right-click a tab and choose Keep awake.',
-      keywords: 'never sleep always awake exceptions music',
-      wide: true,
-      control: <AwakeSites sites={perf.awakeSites} onChange={(awakeSites) => setPerf({ awakeSites })} />
     },
     // ---- tabs & sidebar ----
     {

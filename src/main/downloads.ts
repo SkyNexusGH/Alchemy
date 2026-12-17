@@ -12,7 +12,9 @@ const MAX_KEPT = 200
 const store = new JsonStore<{ list: DownloadState[] }>('downloads', { list: [] })
 /** Private-window downloads: shown while private browsing lasts, never written to disk. */
 let incognitoList: DownloadState[] = []
-const live = new Map<string, { item: DownloadItem; lastBytes: number; lastTime: number }>()
+const live = new Map<string, { item: DownloadItem; session: Session; lastBytes: number; lastTime: number }>()
+/** Downloads cut off by the connection: how often each was picked up again, and when to next. */
+const dropped = new Map<string, { session: Session; tries: number; next: number; at: number }>()
 let pushTimer: NodeJS.Timeout | null = null
 
 // Anything still "in progress" from a previous run was cut off when the app closed.
@@ -78,7 +80,7 @@ export function trackDownloads(session: Session, opts: { incognito: boolean }): 
     if (again) {
       resuming.delete(item.getSavePath())
       again.status = 'progressing'
-      follow(item, again)
+      follow(item, again, session)
       return
     }
     const settings = getSettings()
@@ -103,15 +105,15 @@ export function trackDownloads(session: Session, opts: { incognito: boolean }): 
       store.data.list.unshift(state)
       if (store.data.list.length > MAX_KEPT) store.data.list.length = MAX_KEPT
     }
-    follow(item, state)
+    follow(item, state, session)
     broadcast('download:started', state.id)
   })
 }
 
 /** Keeps a download's row up to date while it runs. */
-function follow(item: DownloadItem, state: DownloadState): void {
+function follow(item: DownloadItem, state: DownloadState, session: Session): void {
   {
-    const entry = { item, lastBytes: item.getReceivedBytes(), lastTime: Date.now() }
+    const entry = { item, session, lastBytes: item.getReceivedBytes(), lastTime: Date.now() }
     live.set(state.id, entry)
 
     item.on('updated', (_ev, s) => {
@@ -127,6 +129,7 @@ function follow(item: DownloadItem, state: DownloadState): void {
       state.received = bytes
       state.total = item.getTotalBytes()
       state.status = s === 'interrupted' ? 'interrupted' : item.isPaused() ? 'paused' : 'progressing'
+      if (s === 'interrupted') cutOff(state, session)
       // Enough to ask the server for the rest, should Athanor close part-way (not for private windows).
       if (!state.incognito)
         state.resume = { urlChain: item.getURLChain(), mimeType: item.getMimeType(), etag: item.getETag(), lastModified: item.getLastModifiedTime(), startTime: item.getStartTime() }
@@ -140,7 +143,11 @@ function follow(item: DownloadItem, state: DownloadState): void {
       state.total = item.getTotalBytes() || state.received
       state.status = s
       state.speed = 0
-      if (s !== 'interrupted') state.resume = undefined
+      if (s === 'interrupted') cutOff(state, session)
+      else {
+        dropped.delete(state.id)
+        state.resume = undefined
+      }
       // A cancelled "save as" dialog has no path; don't keep a ghost entry.
       if (s === 'cancelled' && !state.path) forget((d) => d === state)
       changed(true)
@@ -152,6 +159,38 @@ function follow(item: DownloadItem, state: DownloadState): void {
     changed(true)
   }
 }
+
+function cutOff(state: DownloadState, session: Session): void {
+  const d = dropped.get(state.id)
+  // Getting further than last time means it's working, so the count starts again.
+  const tries = d && state.received <= d.at ? d.tries : 0
+  dropped.set(state.id, { session, tries, at: state.received, next: Date.now() + 2000 * 3 ** tries })
+}
+
+/** Carries on with downloads the connection cut off; `now` skips the wait between tries. Returns how many. */
+export function resumeDropped(now: boolean): number {
+  let count = 0
+  for (const [id, d] of dropped) {
+    const state = listDownloads().find((x) => x.id === id)
+    if (!state || state.status !== 'interrupted') {
+      if (!state || state.status === 'completed' || state.status === 'cancelled') dropped.delete(id)
+      continue
+    }
+    if (now) d.tries = 0
+    // A server that keeps refusing isn't asked forever; Retry is still there.
+    else if (d.tries >= 4 || Date.now() < d.next) continue
+    d.tries++
+    d.next = Date.now() + 2000 * 3 ** d.tries
+    const item = live.get(id)?.item
+    if (item ? item.canResume() : resumeInterrupted(state, d.session)) {
+      item?.resume()
+      count++
+    }
+  }
+  return count
+}
+
+export const downloadsRunning = (): boolean => listDownloads().some((d) => d.status === 'progressing')
 
 /** Picks up a download that stopped when Athanor closed, from where it got to (if the server allows). */
 function resumeInterrupted(state: DownloadState, session: Session): boolean {
