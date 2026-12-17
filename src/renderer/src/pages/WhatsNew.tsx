@@ -22,7 +22,9 @@ import {
   Store,
   VenetianMask,
   Volume2,
-  type Icon
+  type Icon,
+  Wifi,
+  RefreshCw
 } from '../lib/icons'
 import { BrandLogo, setPageIcon } from '../lib/ui'
 
@@ -37,6 +39,27 @@ interface Release {
 
 // Newest first. Each release adds its own entry here.
 const RELEASES: Release[] = [
+  {
+    version: '0.2.1',
+    date: 'December 2026',
+    items: [
+      {
+        icon: Wifi,
+        title: 'A Connection page',
+        text: 'See your Wi-Fi signal and response times, run a speed test, and let Fix my connection find out what’s wrong. It’s in the Athanor menu, or press Ctrl+K and type “wifi”.'
+      },
+      {
+        icon: RefreshCw,
+        title: 'Picks up where it left off',
+        text: 'When your connection drops and comes back, pages that failed load again by themselves and downloads carry on, if the site allows it.'
+      },
+      {
+        icon: Gauge,
+        title: 'Faster links, less data',
+        text: 'Links open sooner because Athanor connects while you point at them. Data saver asks sites for lighter pages, and you can choose who looks up site addresses. All of it is in Settings → Connection.'
+      }
+    ]
+  },
   {
     version: '0.2.0',
     date: 'December 2026',
